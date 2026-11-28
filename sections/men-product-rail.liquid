@@ -289,6 +289,7 @@
     padding-block: clamp(2.5rem, 5vw, 4.5rem);
     padding-inline: clamp(1.25rem, 4vw, 3.5rem);
     border-block-start: 1px solid var(--men-border, rgba(17, 17, 16, 0.14));
+    overflow-x: clip;
   }
 
   .men-rail__inner {
@@ -519,20 +520,14 @@
     }
 
     .men-filters {
-      flex-wrap: nowrap;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
-      padding-block-end: 0.25rem;
-    }
-
-    .men-filters::-webkit-scrollbar {
-      display: none;
+      flex-wrap: wrap;
+      max-width: 100%;
+      min-width: 0;
     }
 
     .men-filter {
-      flex: 0 0 auto;
-      min-height: 40px;
+      flex: 0 1 auto;
+      min-height: 38px;
     }
 
     .men-controls {

@@ -441,6 +441,7 @@
     color: var(--theme-text);
     padding-block: var(--theme-space-section);
     padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+    overflow-x: clip;
     transition:
       background-color var(--theme-transition),
       color var(--theme-transition);
@@ -981,20 +982,14 @@
     }
 
     .dept-filters {
-      flex-wrap: nowrap;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
-      padding-block-end: 0.25rem;
-    }
-
-    .dept-filters::-webkit-scrollbar {
-      display: none;
+      flex-wrap: wrap;
+      max-width: 100%;
+      min-width: 0;
     }
 
     .dept-filter {
-      flex: 0 0 auto;
-      min-height: 40px;
+      flex: 0 1 auto;
+      min-height: 38px;
     }
 
     .dept-controls {

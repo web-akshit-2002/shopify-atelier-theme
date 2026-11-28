@@ -204,6 +204,22 @@
   .theme-card.is-active .theme-card__badge {
     opacity: 1;
   }
+
+  @media (max-width: 600px) {
+    .theme-switcher-section {
+      padding-inline: 1rem;
+      overflow-x: clip;
+    }
+
+    .theme-switcher__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .theme-card {
+      min-width: 0;
+      width: 100%;
+    }
+  }
 {% endstylesheet %}
 
 {% schema %}

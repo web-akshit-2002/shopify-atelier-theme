@@ -112,6 +112,8 @@ html[data-theme] {
   --color-background: var(--theme-bg);
   --color-foreground: var(--theme-text);
   --color-border: var(--theme-border);
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 body {
@@ -120,6 +122,8 @@ body {
   background-attachment: fixed;
   color: var(--theme-text);
   font-family: var(--theme-font-body);
+  overflow-x: clip;
+  max-width: 100%;
   transition:
     background-color var(--theme-transition),
     color var(--theme-transition);
