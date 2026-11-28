@@ -120,32 +120,66 @@
           {% endfor %}
         </div>
 
-        <p
-          class="dept-status"
-          ref="filterStatus"
-          aria-live="polite"
-          data-count-template="{{ 'atelier.items_count' | t | escape }}"
-        >
-          {% if use_collection %}
-            {{ 'atelier.items_count' | t: count: section.settings.collection.products_count }}
-          {% else %}
-            {{ 'atelier.items_count' | t: count: section.blocks.size }}
-          {% endif %}
-        </p>
+        <div class="dept-controls">
+          <label class="dept-select-wrap">
+            <span class="dept-select-label">{{ 'atelier.price_label' | t }}</span>
+            <select
+              class="dept-select"
+              ref="priceSelect"
+              aria-label="{{ 'atelier.price_label' | t }}"
+              on:change="/filterPrice"
+            >
+              <option value="all">{{ 'atelier.price_all' | t }}</option>
+              <option value="under-5000">{{ 'atelier.price_under_5k' | t }}</option>
+              <option value="5000-10000">{{ 'atelier.price_5k_10k' | t }}</option>
+              <option value="10000-15000">{{ 'atelier.price_10k_15k' | t }}</option>
+              <option value="above-15000">{{ 'atelier.price_above_15k' | t }}</option>
+            </select>
+          </label>
+
+          <label class="dept-select-wrap">
+            <span class="dept-select-label">{{ 'atelier.sort_label' | t }}</span>
+            <select
+              class="dept-select"
+              ref="sortSelect"
+              aria-label="{{ 'atelier.sort_label' | t }}"
+              on:change="/sortProducts"
+            >
+              <option value="featured">{{ 'atelier.sort_featured' | t }}</option>
+              <option value="price-asc">{{ 'atelier.sort_price_asc' | t }}</option>
+              <option value="price-desc">{{ 'atelier.sort_price_desc' | t }}</option>
+            </select>
+          </label>
+
+          <p
+            class="dept-status"
+            ref="filterStatus"
+            aria-live="polite"
+            data-count-template="{{ 'atelier.items_count' | t | escape }}"
+          >
+            {% if use_collection %}
+              {{ 'atelier.items_count' | t: count: section.settings.collection.products_count }}
+            {% else %}
+              {{ 'atelier.items_count' | t: count: section.blocks.size }}
+            {% endif %}
+          </p>
+        </div>
       </div>
     {% endif %}
 
-    <div class="dept-grid">
+    <div class="dept-grid" ref="productGrid">
       {% if use_collection %}
         {% for product in section.settings.collection.products limit: section.settings.max_products %}
           {% liquid
             assign prod_cat = product.type | default: 'Featured'
             assign secondary_media = product.media[1]
+            assign numeric_price = product.price | divided_by: 100
           %}
           <article
             class="dept-card"
             ref="productCard[]"
             data-category="{{ prod_cat | handleize }}"
+            data-price="{{ numeric_price }}"
           >
             <a class="dept-card__media-link" href="{{ product.url }}">
               <div class="dept-card__media">
@@ -209,11 +243,13 @@
               elsif block.settings.image_url != blank
                 assign img_src = block.settings.image_url
               endif
+              assign numeric_price = block.settings.price | remove: '₹' | remove: ',' | remove: '$' | strip | plus: 0
             %}
             <article
               class="dept-card"
               ref="productCard[]"
               data-category="{{ item_cat | handleize }}"
+              data-price="{{ numeric_price }}"
               {{ block.shopify_attributes }}
             >
               <div class="dept-card__media">
@@ -314,6 +350,13 @@
           {% endif %}
         {% endfor %}
       {% endif %}
+    </div>
+
+    <div class="dept-empty" ref="emptyState" hidden>
+      <p>{{ 'atelier.no_matching_items' | t }}</p>
+      <button type="button" class="dept-filter is-active" on:click="/resetFilters">
+        {{ 'atelier.reset_filters' | t }}
+      </button>
     </div>
 
     {% if section.settings.spotlight_heading != blank %}
@@ -526,6 +569,50 @@
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--theme-text-muted);
+  }
+
+  .dept-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .dept-select-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.75rem;
+    color: var(--theme-text-muted);
+  }
+
+  .dept-select-label {
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .dept-select {
+    background-color: var(--theme-surface);
+    color: var(--theme-text);
+    border: var(--theme-border-width) solid var(--theme-border);
+    border-radius: var(--theme-radius);
+    padding: 0.42rem 0.75rem;
+    font-family: var(--theme-font-body);
+    font-size: 0.78rem;
+    cursor: pointer;
+  }
+
+  .dept-empty {
+    margin-block: 2rem;
+    padding: 2rem;
+    text-align: center;
+    border: var(--theme-border-width) dashed var(--theme-border);
+    border-radius: var(--theme-radius);
+    color: var(--theme-text-muted);
+  }
+
+  .dept-empty p {
+    margin: 0 0 1rem;
   }
 
   .dept-grid {

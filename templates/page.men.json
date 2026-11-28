@@ -94,6 +94,7 @@
       "settings": {
         "eyebrow": "01 / Just Landed",
         "heading": "New Arrivals",
+        "enable_filters": true,
         "layout_style": "grid",
         "max_products": 4,
         "cta_label": "Shop New Arrivals",
@@ -258,6 +259,7 @@
       "settings": {
         "eyebrow": "02 / Most Requested",
         "heading": "Trending Now",
+        "enable_filters": false,
         "layout_style": "carousel",
         "max_products": 8,
         "cta_label": "Explore Trending",
@@ -322,6 +324,7 @@
       "settings": {
         "eyebrow": "03 / Daily Foundations",
         "heading": "Everyday Essentials",
+        "enable_filters": false,
         "layout_style": "grid",
         "max_products": 4,
         "cta_label": "Shop Essentials",

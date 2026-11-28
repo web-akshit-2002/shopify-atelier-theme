@@ -1,22 +1,49 @@
 {% comment %}
   Section contract: Men's Product Showcase.
   Renders live Shopify collection products (enforcing custom.storefront_gender == 'men')
-  when a collection is linked, or curated editorial Men's item blocks as fallback
-  until live Men's collections are connected in Shopify Admin.
+  when a collection is linked, or curated editorial Men's item blocks as fallback.
+  Includes interactive Category, Price Range, and Sort controls.
 {% endcomment %}
 
 {% liquid
   assign selected_collection = section.settings.collection
-  assign max_items = section.settings.max_products | default: 4
+  assign max_items = section.settings.max_products | default: 8
   assign rendered_count = 0
   assign has_live_collection = false
   if selected_collection != blank and selected_collection.products_count > 0
     assign has_live_collection = true
   endif
+
+  assign categories_csv = ''
+  if has_live_collection
+    for product in selected_collection.products limit: max_items
+      assign pg = product.metafields.custom.storefront_gender.value | downcase | strip
+      if pg == 'men' and product.type != blank
+        assign token = '||' | append: product.type | append: '||'
+        unless categories_csv contains token
+          assign categories_csv = categories_csv | append: token
+        endunless
+      endif
+    endfor
+  else
+    for block in section.blocks limit: max_items
+      if block.settings.category != blank
+        assign token = '||' | append: block.settings.category | append: '||'
+        unless categories_csv contains token
+          assign categories_csv = categories_csv | append: token
+        endunless
+      endif
+    endfor
+  endif
+  assign category_list = categories_csv | remove_first: '||' | split: '||||'
 %}
 
+<script type="module">
+  import '@theme/men-product-rail';
+</script>
+
 <section class="men-rail" aria-labelledby="men-rail-heading-{{ section.id }}">
-  <div class="men-rail__inner">
+  <men-product-rail class="men-rail__inner">
     <header class="men-section-header">
       <div>
         {% if section.settings.eyebrow != blank %}
@@ -37,14 +64,102 @@
       {% endif %}
     </header>
 
+    {% if section.settings.enable_filters %}
+      <div class="men-toolbar">
+        {% if categories_csv != blank %}
+          <div class="men-filters" role="group" aria-label="{{ 'atelier.filter_by_category' | t }}">
+            <button
+              type="button"
+              class="men-filter is-active"
+              ref="filterButton[]"
+              data-category="all"
+              aria-pressed="true"
+              on:click="/filterCategory"
+            >
+              {{ 'atelier.all_items' | t }}
+            </button>
+            {% for cat in category_list %}
+              {% assign clean_cat = cat | remove: '||' | strip %}
+              {% if clean_cat != blank %}
+                <button
+                  type="button"
+                  class="men-filter"
+                  ref="filterButton[]"
+                  data-category="{{ clean_cat | handleize }}"
+                  aria-pressed="false"
+                  on:click="/filterCategory"
+                >
+                  {{ clean_cat | escape }}
+                </button>
+              {% endif %}
+            {% endfor %}
+          </div>
+        {% endif %}
+
+        <div class="men-controls">
+          <label class="men-select-wrap">
+            <span class="men-select-label">{{ 'atelier.price_label' | t }}</span>
+            <select
+              class="men-select"
+              ref="priceSelect"
+              aria-label="{{ 'atelier.price_label' | t }}"
+              on:change="/filterPrice"
+            >
+              <option value="all">{{ 'atelier.price_all' | t }}</option>
+              <option value="under-5000">{{ 'atelier.price_under_5k' | t }}</option>
+              <option value="5000-10000">{{ 'atelier.price_5k_10k' | t }}</option>
+              <option value="10000-15000">{{ 'atelier.price_10k_15k' | t }}</option>
+              <option value="above-15000">{{ 'atelier.price_above_15k' | t }}</option>
+            </select>
+          </label>
+
+          <label class="men-select-wrap">
+            <span class="men-select-label">{{ 'atelier.sort_label' | t }}</span>
+            <select
+              class="men-select"
+              ref="sortSelect"
+              aria-label="{{ 'atelier.sort_label' | t }}"
+              on:change="/sortProducts"
+            >
+              <option value="featured">{{ 'atelier.sort_featured' | t }}</option>
+              <option value="price-asc">{{ 'atelier.sort_price_asc' | t }}</option>
+              <option value="price-desc">{{ 'atelier.sort_price_desc' | t }}</option>
+            </select>
+          </label>
+
+          <p
+            class="men-status"
+            ref="filterStatus"
+            aria-live="polite"
+            data-count-template="{{ 'atelier.items_count' | t | escape }}"
+          >
+            {% if has_live_collection %}
+              {{ 'atelier.items_count' | t: count: selected_collection.products_count }}
+            {% else %}
+              {{ 'atelier.items_count' | t: count: section.blocks.size }}
+            {% endif %}
+          </p>
+        </div>
+      </div>
+    {% endif %}
+
     {% if has_live_collection %}
-      <div class="men-rail__track men-rail__track--{{ section.settings.layout_style }}">
+      <div class="men-rail__track men-rail__track--{{ section.settings.layout_style }}" ref="track">
         {% for product in selected_collection.products %}
           {% assign prod_gender = product.metafields.custom.storefront_gender.value | downcase | strip %}
           {% if prod_gender == 'men' %}
             {% assign rendered_count = rendered_count | plus: 1 %}
             {% if rendered_count <= max_items %}
-              <article class="men-card">
+              {% liquid
+                assign prod_cat = product.type | default: 'Men'
+                assign numeric_price = product.price | divided_by: 100
+              %}
+              <article
+                class="men-card"
+                ref="productCard[]"
+                data-category="{{ prod_cat | handleize }}"
+                data-price="{{ numeric_price }}"
+              >
                 <a class="men-card__link" href="{{ product.url }}">
                   <div class="men-card__media">
                     {% if product.featured_media != blank %}
@@ -100,9 +215,19 @@
         <p class="men-rail__empty">{{ 'storefront.men_empty_collection' | t }}</p>
       {% endif %}
     {% elsif section.blocks.size > 0 %}
-      <div class="men-rail__track men-rail__track--{{ section.settings.layout_style }}">
+      <div class="men-rail__track men-rail__track--{{ section.settings.layout_style }}" ref="track">
         {% for block in section.blocks limit: max_items %}
-          <article class="men-card" {{ block.shopify_attributes }}>
+          {% liquid
+            assign item_cat = block.settings.category | default: 'Men'
+            assign numeric_price = block.settings.price | remove: '₹' | remove: ',' | remove: '$' | strip | plus: 0
+          %}
+          <article
+            class="men-card"
+            ref="productCard[]"
+            data-category="{{ item_cat | handleize }}"
+            data-price="{{ numeric_price }}"
+            {{ block.shopify_attributes }}
+          >
             <a class="men-card__link" href="{{ block.settings.url | default: '/collections/men' | escape }}">
               <div class="men-card__media">
                 {% if block.settings.image != blank %}
@@ -149,7 +274,14 @@
     {% else %}
       <p class="men-rail__empty">{{ 'storefront.men_empty_collection' | t }}</p>
     {% endif %}
-  </div>
+
+    <div class="men-rail__empty men-rail__empty--filtered" ref="emptyState" hidden>
+      <p>{{ 'atelier.no_matching_items' | t }}</p>
+      <button type="button" class="men-filter is-active" on:click="/resetFilters">
+        {{ 'atelier.reset_filters' | t }}
+      </button>
+    </div>
+  </men-product-rail>
 </section>
 
 {% stylesheet %}
@@ -160,8 +292,89 @@
   }
 
   .men-rail__inner {
+    display: block;
     max-width: 1440px;
     margin-inline: auto;
+  }
+
+  .men-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-block-end: 1.75rem;
+    padding-block-end: 1rem;
+    border-block-end: 1px solid var(--men-border, rgba(17, 17, 16, 0.14));
+  }
+
+  .men-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .men-filter {
+    appearance: none;
+    background: var(--men-surface, #ffffff);
+    color: var(--men-ink-muted, #5a5852);
+    border: 1px solid var(--men-border, rgba(17, 17, 16, 0.18));
+    border-radius: 999px;
+    padding: 0.42rem 1rem;
+    font-size: 0.74rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .men-filter:hover {
+    border-color: var(--men-charcoal, #181816);
+    color: var(--men-ink, #111110);
+  }
+
+  .men-filter.is-active {
+    background-color: var(--men-charcoal, #181816);
+    color: #f6f5f2;
+    border-color: var(--men-charcoal, #181816);
+  }
+
+  .men-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .men-select-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.74rem;
+    color: var(--men-ink-muted, #5a5852);
+  }
+
+  .men-select-label {
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .men-select {
+    background-color: var(--men-surface, #ffffff);
+    color: var(--men-ink, #111110);
+    border: 1px solid var(--men-border, rgba(17, 17, 16, 0.18));
+    border-radius: 2px;
+    padding: 0.4rem 0.7rem;
+    font-size: 0.78rem;
+    cursor: pointer;
+  }
+
+  .men-status {
+    margin: 0;
+    font-size: 0.74rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--men-ink-muted, #5a5852);
   }
 
   .men-rail__track--grid {
@@ -182,6 +395,10 @@
 
   .men-rail__track--carousel .men-card {
     scroll-snap-align: start;
+  }
+
+  .men-card[hidden] {
+    display: none;
   }
 
   .men-card__link {
@@ -270,6 +487,15 @@
     font-size: 0.92rem;
   }
 
+  .men-rail__empty--filtered {
+    margin-block-start: 1.5rem;
+    text-align: center;
+  }
+
+  .men-rail__empty--filtered p {
+    margin: 0 0 1rem;
+  }
+
   @media (max-width: 1024px) {
     .men-rail__track--grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -303,6 +529,12 @@
       "label": "t:atelier.collection"
     },
     {
+      "type": "checkbox",
+      "id": "enable_filters",
+      "label": "Enable category, price & sort filters",
+      "default": true
+    },
+    {
       "type": "select",
       "id": "layout_style",
       "label": "t:men_storefront.layout_style",
@@ -325,7 +557,7 @@
       "min": 4,
       "max": 12,
       "step": 4,
-      "default": 4
+      "default": 8
     },
     {
       "type": "text",
