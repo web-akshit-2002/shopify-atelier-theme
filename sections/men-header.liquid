@@ -1,8 +1,8 @@
 {% comment %}
-  Section contract: Dedicated Men's Storefront Header.
-  Rendered exclusively when storefront_context == 'men'. Includes Men's
-  announcement bar, mega-menu navigation, Women | Men switcher, mobile
-  drawer, and shared Shopify account & cart links.
+  Section contract: Dedicated Men's Storefront 2-Tier Luxury Header.
+  Inspired by slow-commerce luxury boutiques: top concierge bar, centered
+  luxury wordmark with Women / Men world switcher, and secondary category row
+  with structured mega-menu dropdowns.
 {% endcomment %}
 
 {% liquid
@@ -29,62 +29,24 @@
         {{- 'icon-menu.svg' | inline_asset_content -}}
       </button>
 
-      <a class="men-header__brand" href="{{ men_url }}">
-        {{ shop.name | escape }}
-        <span class="men-header__brand-sub">MEN</span>
-      </a>
-
       <div class="men-header__desktop-switcher">
         {% render 'storefront-switcher', storefront_context: 'men', variant: 'men-header', men_url: men_url %}
       </div>
     </div>
 
-    <nav aria-label="{{ 'accessibility.header_navigation_label' | t }}">
-      <ul class="men-nav" role="list">
-        {% if men_menu != blank and men_menu.links.size > 0 %}
-          {% for link in men_menu.links %}
-            <li class="men-nav__item">
-              <a class="men-nav__link" href="{{ link.url }}">
-                {{ link.title | escape }}
-              </a>
-              {% if link.links.size > 0 %}
-                <ul class="men-nav__mega" role="list">
-                  {% for child in link.links %}
-                    <li>
-                      <a href="{{ child.url }}">{{ child.title | escape }}</a>
-                    </li>
-                  {% endfor %}
-                </ul>
-              {% endif %}
-            </li>
-          {% endfor %}
-        {% else %}
-          <li class="men-nav__item">
-            <a class="men-nav__link" href="/collections/men-new-arrivals">New Arrivals</a>
-          </li>
-          <li class="men-nav__item">
-            <a class="men-nav__link" href="/collections/men-shirts">Shirts</a>
-          </li>
-          <li class="men-nav__item">
-            <a class="men-nav__link" href="/collections/men-trousers">Trousers</a>
-          </li>
-          <li class="men-nav__item">
-            <a class="men-nav__link" href="/collections/men-outerwear">Outerwear</a>
-          </li>
-          <li class="men-nav__item">
-            <a class="men-nav__link" href="/collections/men-accessories">Accessories</a>
-          </li>
-        {% endif %}
-      </ul>
-    </nav>
+    <a class="men-header__brand men-header__brand--centered" href="{{ men_url }}">
+      <span class="men-header__brand-name">{{ shop.name | escape }}</span>
+      <span class="men-header__brand-sub">LUXURY MENSWEAR</span>
+    </a>
 
     <div class="men-header__right">
       <a
-        class="men-header__icon-btn"
+        class="men-header__search-pill"
         href="{{ routes.search_url }}?view=men&type=product"
-        aria-label="{{ 'content.search' | t }}"
+        aria-label="{{ 'storefront.men_search_placeholder' | t }}"
       >
-        {{- 'icon-search.svg' | inline_asset_content -}}
+        <span class="men-header__search-icon">{{- 'icon-search.svg' | inline_asset_content -}}</span>
+        <span class="men-header__search-text">{{ 'content.search' | t }}</span>
       </a>
 
       {% if shop.customer_accounts_enabled %}
@@ -110,10 +72,45 @@
     </div>
   </div>
 
+  <nav class="men-header__nav-row" aria-label="{{ 'accessibility.header_navigation_label' | t }}">
+    <ul class="men-nav" role="list">
+      {% if men_menu != blank and men_menu.links.size > 0 %}
+        {% for link in men_menu.links %}
+          <li class="men-nav__item">
+            <a class="men-nav__link" href="{{ link.url }}">
+              {{ link.title | escape }}
+            </a>
+            {% if link.links.size > 0 %}
+              <ul class="men-nav__mega" role="list">
+                {% for child in link.links %}
+                  <li>
+                    <a href="{{ child.url }}">{{ child.title | escape }}</a>
+                  </li>
+                {% endfor %}
+              </ul>
+            {% endif %}
+          </li>
+        {% endfor %}
+      {% else %}
+        <li class="men-nav__item"><a class="men-nav__link" href="/collections/men-new-arrivals">New In</a></li>
+        <li class="men-nav__item"><a class="men-nav__link" href="/collections/men-shirts">Shirts</a></li>
+        <li class="men-nav__item"><a class="men-nav__link" href="/collections/men-t-shirts">T-Shirts</a></li>
+        <li class="men-nav__item"><a class="men-nav__link" href="/collections/men-trousers">Trousers</a></li>
+        <li class="men-nav__item"><a class="men-nav__link" href="/collections/men-outerwear">Outerwear</a></li>
+        <li class="men-nav__item"><a class="men-nav__link" href="/collections/men-formal-wear">Tailoring</a></li>
+        <li class="men-nav__item"><a class="men-nav__link" href="/collections/men-ethnic-wear">Ethnic</a></li>
+        <li class="men-nav__item"><a class="men-nav__link" href="/collections/men-accessories">Accessories</a></li>
+      {% endif %}
+    </ul>
+  </nav>
+
   <dialog id="MenMobileDrawer" class="men-drawer" aria-label="{{ 'accessibility.menu' | t }}">
     <div class="men-drawer__inner">
       <div class="men-drawer__top">
-        <span class="men-header__brand">{{ shop.name | escape }} <span class="men-header__brand-sub">MEN</span></span>
+        <span class="men-header__brand">
+          <span class="men-header__brand-name">{{ shop.name | escape }}</span>
+          <span class="men-header__brand-sub">LUXURY MENSWEAR</span>
+        </span>
         <button
           type="button"
           class="men-drawer__close"
@@ -141,11 +138,13 @@
             </li>
           {% endfor %}
         {% else %}
-          <li><a class="men-drawer__link" href="/collections/men-new-arrivals">New Arrivals</a></li>
+          <li><a class="men-drawer__link" href="/collections/men-new-arrivals">New In</a></li>
           <li><a class="men-drawer__link" href="/collections/men-shirts">Shirts</a></li>
           <li><a class="men-drawer__link" href="/collections/men-t-shirts">T-Shirts</a></li>
           <li><a class="men-drawer__link" href="/collections/men-trousers">Trousers</a></li>
           <li><a class="men-drawer__link" href="/collections/men-outerwear">Outerwear</a></li>
+          <li><a class="men-drawer__link" href="/collections/men-formal-wear">Tailoring</a></li>
+          <li><a class="men-drawer__link" href="/collections/men-ethnic-wear">Ethnic</a></li>
           <li><a class="men-drawer__link" href="/collections/men-accessories">Accessories</a></li>
         {% endif %}
       </ul>
@@ -154,6 +153,60 @@
 </header>
 
 {% stylesheet %}
+  .men-header__brand--centered {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    line-height: 1.1;
+  }
+
+  .men-header__brand-name {
+    font-family: var(--men-font-display, Georgia, serif);
+    font-size: 1.25rem;
+    letter-spacing: 0.1em;
+  }
+
+  .men-header__brand--centered .men-header__brand-sub {
+    margin-inline-start: 0;
+    margin-block-start: 0.2rem;
+    font-size: 0.58rem;
+    letter-spacing: 0.24em;
+    color: var(--men-accent, #9a7b4f);
+  }
+
+  .men-header__nav-row {
+    border-block-start: 1px solid var(--men-border, rgba(17, 17, 16, 0.14));
+    padding-inline: clamp(1rem, 3.5vw, 3rem);
+    display: flex;
+    justify-content: center;
+  }
+
+  .men-header__nav-row .men-nav {
+    min-height: 44px;
+    gap: clamp(1rem, 2.2vw, 2rem);
+  }
+
+  .men-header__search-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.38rem 0.85rem;
+    border: 1px solid var(--men-border, rgba(17, 17, 16, 0.14));
+    border-radius: 999px;
+    color: var(--men-ink, #111110);
+    text-decoration: none;
+    font-size: 0.74rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .men-header__search-icon {
+    display: inline-flex;
+    width: 15px;
+    height: 15px;
+  }
+
   .men-header__cart-count {
     position: absolute;
     inset-block-start: 4px;
@@ -169,6 +222,18 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
+  }
+
+  @media (max-width: 1023px) {
+    .men-header__nav-row,
+    .men-header__search-text {
+      display: none;
+    }
+
+    .men-header__search-pill {
+      border: none;
+      padding: 0.45rem;
+    }
   }
 {% endstylesheet %}
 

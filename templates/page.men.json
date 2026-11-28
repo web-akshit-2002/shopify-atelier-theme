@@ -99,6 +99,96 @@
         "cta_label": "Shop New Arrivals"
       }
     },
+    "men_curated_houses": {
+      "type": "men-curated-houses",
+      "settings": {
+        "eyebrow": "The Luxe Edit",
+        "heading": "Curated Houses & Capsules",
+        "subtitle": "Slow-commerce capsules crafted with natural fibers, structured silhouettes, and quiet distinction."
+      },
+      "blocks": {
+        "house_1": {
+          "type": "house",
+          "settings": {
+            "tag": "Capsule 01",
+            "title": "The Savile Tailoring Edit",
+            "story": "Super 120s wool blazers and pleated flannel trousers tailored for sharp proportion.",
+            "cta_label": "Explore Tailoring",
+            "link": "/collections/men-formal-wear",
+            "fallback_image_url": "https://images.unsplash.com/photo-1507679799987-c73779587ccf?fit=crop&w=900&q=85&fm=jpg"
+          }
+        },
+        "house_2": {
+          "type": "house",
+          "settings": {
+            "tag": "Capsule 02",
+            "title": "Merino & Cashmere Knitwear",
+            "story": "Fine-gauge Italian merino crewnecks and plush turtlenecks for effortless layering.",
+            "cta_label": "Explore Knitwear",
+            "link": "/collections/men-knitwear",
+            "fallback_image_url": "https://images.unsplash.com/photo-1617137968427-85924c800a22?fit=crop&w=900&q=85&fm=jpg"
+          }
+        },
+        "house_3": {
+          "type": "house",
+          "settings": {
+            "tag": "Capsule 03",
+            "title": "Architectural Outerwear",
+            "story": "Double-faced melton overcoats and water-repellent field jackets built for longevity.",
+            "cta_label": "Explore Outerwear",
+            "link": "/collections/men-outerwear",
+            "fallback_image_url": "https://images.unsplash.com/photo-1593030761757-71fae45fa0e7?fit=crop&w=900&q=85&fm=jpg"
+          }
+        }
+      },
+      "block_order": [
+        "house_1",
+        "house_2",
+        "house_3"
+      ]
+    },
+    "men_shop_the_look": {
+      "type": "men-shop-the-look",
+      "settings": {
+        "eyebrow": "Shop the Look · Editorial",
+        "heading": "Monochrome Layering in Charcoal & Stone",
+        "story": "Pair an unstructured Super 120s wool overcoat with fine-gauge merino knitwear and tailored flannel trousers for effortless winter proportion.",
+        "cta_label": "Shop Complete Edit",
+        "cta_link": "/collections/men",
+        "fallback_image_url": "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?fit=crop&w=1200&q=85&fm=jpg"
+      },
+      "blocks": {
+        "piece_1": {
+          "type": "piece",
+          "settings": {
+            "title": "Julian Single-Breasted Overcoat",
+            "price": "₹19,500",
+            "link": "/collections/men-outerwear"
+          }
+        },
+        "piece_2": {
+          "type": "piece",
+          "settings": {
+            "title": "Henrik Fine-Gauge Merino Crewneck",
+            "price": "₹6,490",
+            "link": "/collections/men-knitwear"
+          }
+        },
+        "piece_3": {
+          "type": "piece",
+          "settings": {
+            "title": "Soren Pleated Flannel Trouser",
+            "price": "₹8,490",
+            "link": "/collections/men-trousers"
+          }
+        }
+      },
+      "block_order": [
+        "piece_1",
+        "piece_2",
+        "piece_3"
+      ]
+    },
     "men_campaign": {
       "type": "men-editorial-campaign",
       "settings": {
@@ -173,8 +263,10 @@
   "order": [
     "men_hero",
     "men_categories",
+    "men_curated_houses",
     "men_new_arrivals",
     "men_campaign",
+    "men_shop_the_look",
     "men_trending",
     "men_essentials",
     "men_pillars"

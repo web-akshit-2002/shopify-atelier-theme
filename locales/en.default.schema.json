@@ -1325,6 +1325,8 @@
     "layout_style": "Layout style",
     "layout_grid": "4-Column Grid",
     "layout_carousel": "Horizontal Scroll",
-    "show_newsletter": "Show newsletter signup"
+    "show_newsletter": "Show newsletter signup",
+    "curated_houses_name": "Men's Curated Houses",
+    "shop_the_look_name": "Men's Shop the Look"
   }
 }

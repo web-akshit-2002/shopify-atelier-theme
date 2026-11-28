@@ -13,6 +13,7 @@ html[data-storefront='men'] {
   --men-charcoal: #181816;
   --men-graphite: #2b2b28;
   --men-stone: #d8d5cc;
+  --men-accent: #9a7b4f;
   --men-border: rgba(17, 17, 16, 0.14);
   --men-radius: 2px;
   --men-font-display: 'Georgia', 'Times New Roman', serif;

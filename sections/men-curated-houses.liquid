@@ -1,0 +1,254 @@
+{% comment %}
+  Section contract: Men's Curated Houses / The Luxe Edit.
+  3-column tall editorial boutique cards inspired by luxury slow-commerce
+  showcases. Each block links to a Men's collection or campaign.
+{% endcomment %}
+
+<section class="men-houses" aria-labelledby="men-houses-heading-{{ section.id }}">
+  <div class="men-houses__inner">
+    <header class="men-section-header">
+      <div>
+        {% if section.settings.eyebrow != blank %}
+          <p class="men-section-header__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+        {% endif %}
+        <h2 id="men-houses-heading-{{ section.id }}" class="men-section-header__title">
+          {{ section.settings.heading | escape }}
+        </h2>
+      </div>
+      {% if section.settings.subtitle != blank %}
+        <p class="men-houses__subtitle">{{ section.settings.subtitle | escape }}</p>
+      {% endif %}
+    </header>
+
+    <div class="men-houses__grid">
+      {% for block in section.blocks %}
+        {% liquid
+          assign card_url = block.settings.collection.url | default: block.settings.link | default: '/collections/men'
+          assign card_title = block.settings.title | default: block.settings.collection.title
+        %}
+        <article class="men-house-card" {{ block.shopify_attributes }}>
+          <a class="men-house-card__link" href="{{ card_url }}">
+            <div class="men-house-card__media">
+              {% if block.settings.image != blank %}
+                {{
+                  block.settings.image
+                  | image_url: width: 1000
+                  | image_tag:
+                    widths: '400, 700, 1000',
+                    sizes: '(min-width: 900px) 31vw, 100vw',
+                    loading: 'lazy',
+                    alt: card_title
+                }}
+              {% elsif block.settings.collection.featured_image != blank %}
+                {{
+                  block.settings.collection.featured_image
+                  | image_url: width: 1000
+                  | image_tag:
+                    widths: '400, 700, 1000',
+                    sizes: '(min-width: 900px) 31vw, 100vw',
+                    loading: 'lazy',
+                    alt: card_title
+                }}
+              {% elsif block.settings.fallback_image_url != blank %}
+                <img
+                  src="{{ block.settings.fallback_image_url | escape }}"
+                  alt="{{ card_title | escape }}"
+                  width="800"
+                  height="1060"
+                  loading="lazy"
+                >
+              {% endif %}
+            </div>
+            <div class="men-house-card__body">
+              {% if block.settings.tag != blank %}
+                <p class="men-house-card__tag">{{ block.settings.tag | escape }}</p>
+              {% endif %}
+              <h3 class="men-house-card__title">{{ card_title | escape }}</h3>
+              {% if block.settings.story != blank %}
+                <p class="men-house-card__story">{{ block.settings.story | escape }}</p>
+              {% endif %}
+              <span class="men-house-card__cta">{{ block.settings.cta_label | default: 'Explore Edit' | escape }}</span>
+            </div>
+          </a>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .men-houses {
+    padding-block: clamp(3rem, 6vw, 5rem);
+    padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+    background-color: var(--men-surface, #ffffff);
+    border-block-start: 1px solid var(--men-border, rgba(17, 17, 16, 0.14));
+  }
+
+  .men-houses__inner {
+    max-width: 1440px;
+    margin-inline: auto;
+  }
+
+  .men-houses__subtitle {
+    margin: 0;
+    max-width: 44ch;
+    color: var(--men-ink-muted, #5a5852);
+    line-height: 1.6;
+    font-size: 0.92rem;
+  }
+
+  .men-houses__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1.25rem, 2.5vw, 2rem);
+  }
+
+  .men-house-card__link {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .men-house-card__media {
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    background-color: var(--men-surface-alt, #eceae4);
+    border-radius: 2px;
+  }
+
+  .men-house-card__media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .men-house-card:hover .men-house-card__media img {
+    transform: scale(1.035);
+  }
+
+  .men-house-card__body {
+    padding-block-start: 1.1rem;
+  }
+
+  .men-house-card__tag {
+    font-size: 0.68rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--men-accent, #9a7b4f);
+    margin: 0 0 0.45rem;
+  }
+
+  .men-house-card__title {
+    font-family: var(--men-font-display, Georgia, serif);
+    font-size: 1.35rem;
+    font-weight: 500;
+    margin: 0 0 0.5rem;
+  }
+
+  .men-house-card__story {
+    font-size: 0.9rem;
+    line-height: 1.55;
+    color: var(--men-ink-muted, #5a5852);
+    margin: 0 0 0.9rem;
+    max-width: 38ch;
+  }
+
+  .men-house-card__cta {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    border-block-end: 1px solid currentColor;
+    padding-block-end: 0.25rem;
+  }
+
+  @media (max-width: 900px) {
+    .men-houses__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:men_storefront.curated_houses_name",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:atelier.eyebrow",
+      "default": "The Luxe Edit"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:atelier.heading",
+      "default": "Curated Houses & Capsules"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "t:atelier.subheading",
+      "default": "Slow-commerce capsules crafted with natural fibers, structured silhouettes, and quiet distinction."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "house",
+      "name": "Curated capsule",
+      "settings": [
+        {
+          "type": "text",
+          "id": "tag",
+          "label": "t:atelier.eyebrow"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "t:atelier.heading"
+        },
+        {
+          "type": "textarea",
+          "id": "story",
+          "label": "t:atelier.subheading"
+        },
+        {
+          "type": "text",
+          "id": "cta_label",
+          "label": "t:atelier.primary_cta_label",
+          "default": "Explore Edit"
+        },
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "t:atelier.collection"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "t:atelier.primary_cta_link"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:atelier.item_image"
+        },
+        {
+          "type": "url",
+          "id": "fallback_image_url",
+          "label": "t:atelier.item_image_url"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    {
+      "name": "t:men_storefront.curated_houses_name"
+    }
+  ]
+}
+{% endschema %}
