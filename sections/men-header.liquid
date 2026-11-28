@@ -1,0 +1,180 @@
+{% comment %}
+  Section contract: Dedicated Men's Storefront Header.
+  Rendered exclusively when storefront_context == 'men'. Includes Men's
+  announcement bar, mega-menu navigation, Women | Men switcher, mobile
+  drawer, and shared Shopify account & cart links.
+{% endcomment %}
+
+{% liquid
+  assign men_menu = linklists[settings.men_menu]
+  assign men_url = settings.men_homepage.url | default: '/pages/men'
+%}
+
+{% if settings.men_announcement_text != blank %}
+  <aside class="men-announcement" aria-label="Announcement">
+    {{ settings.men_announcement_text | escape }}
+  </aside>
+{% endif %}
+
+<header class="men-header" role="banner">
+  <div class="men-header__inner">
+    <div class="men-header__left">
+      <button
+        type="button"
+        class="men-header__icon-btn men-header__menu-btn"
+        aria-label="{{ 'accessibility.menu' | t }}"
+        aria-controls="MenMobileDrawer"
+        onclick="document.getElementById('MenMobileDrawer')?.showModal()"
+      >
+        {{- 'icon-menu.svg' | inline_asset_content -}}
+      </button>
+
+      <a class="men-header__brand" href="{{ men_url }}">
+        {{ shop.name | escape }}
+        <span class="men-header__brand-sub">MEN</span>
+      </a>
+
+      <div class="men-header__desktop-switcher">
+        {% render 'storefront-switcher', storefront_context: 'men', variant: 'men-header', men_url: men_url %}
+      </div>
+    </div>
+
+    <nav aria-label="{{ 'accessibility.header_navigation_label' | t }}">
+      <ul class="men-nav" role="list">
+        {% if men_menu != blank and men_menu.links.size > 0 %}
+          {% for link in men_menu.links %}
+            <li class="men-nav__item">
+              <a class="men-nav__link" href="{{ link.url }}">
+                {{ link.title | escape }}
+              </a>
+              {% if link.links.size > 0 %}
+                <ul class="men-nav__mega" role="list">
+                  {% for child in link.links %}
+                    <li>
+                      <a href="{{ child.url }}">{{ child.title | escape }}</a>
+                    </li>
+                  {% endfor %}
+                </ul>
+              {% endif %}
+            </li>
+          {% endfor %}
+        {% else %}
+          <li class="men-nav__item">
+            <a class="men-nav__link" href="/collections/men-new-arrivals">New Arrivals</a>
+          </li>
+          <li class="men-nav__item">
+            <a class="men-nav__link" href="/collections/men-shirts">Shirts</a>
+          </li>
+          <li class="men-nav__item">
+            <a class="men-nav__link" href="/collections/men-trousers">Trousers</a>
+          </li>
+          <li class="men-nav__item">
+            <a class="men-nav__link" href="/collections/men-outerwear">Outerwear</a>
+          </li>
+          <li class="men-nav__item">
+            <a class="men-nav__link" href="/collections/men-accessories">Accessories</a>
+          </li>
+        {% endif %}
+      </ul>
+    </nav>
+
+    <div class="men-header__right">
+      <a
+        class="men-header__icon-btn"
+        href="{{ routes.search_url }}?view=men&type=product"
+        aria-label="{{ 'content.search' | t }}"
+      >
+        {{- 'icon-search.svg' | inline_asset_content -}}
+      </a>
+
+      {% if shop.customer_accounts_enabled %}
+        <a
+          class="men-header__icon-btn"
+          href="{{ routes.account_url }}"
+          aria-label="{{ 'accessibility.account' | t }}"
+        >
+          {{- 'icon-account.svg' | inline_asset_content -}}
+        </a>
+      {% endif %}
+
+      <a
+        class="men-header__icon-btn"
+        href="{{ routes.cart_url }}"
+        aria-label="{{ 'accessibility.cart' | t }} ({{ cart.item_count }})"
+      >
+        {{- 'icon-cart.svg' | inline_asset_content -}}
+        {% if cart.item_count > 0 %}
+          <span class="men-header__cart-count" aria-hidden="true">{{ cart.item_count }}</span>
+        {% endif %}
+      </a>
+    </div>
+  </div>
+
+  <dialog id="MenMobileDrawer" class="men-drawer" aria-label="{{ 'accessibility.menu' | t }}">
+    <div class="men-drawer__inner">
+      <div class="men-drawer__top">
+        <span class="men-header__brand">{{ shop.name | escape }} <span class="men-header__brand-sub">MEN</span></span>
+        <button
+          type="button"
+          class="men-drawer__close"
+          aria-label="{{ 'actions.close' | t }}"
+          onclick="document.getElementById('MenMobileDrawer')?.close()"
+        >
+          ✕
+        </button>
+      </div>
+
+      {% render 'storefront-switcher', storefront_context: 'men', variant: 'drawer', men_url: men_url %}
+
+      <ul class="men-drawer__list" role="list">
+        {% if men_menu != blank and men_menu.links.size > 0 %}
+          {% for link in men_menu.links %}
+            <li>
+              <a class="men-drawer__link" href="{{ link.url }}">{{ link.title | escape }}</a>
+              {% if link.links.size > 0 %}
+                <ul class="men-drawer__sub" role="list">
+                  {% for child in link.links %}
+                    <li><a href="{{ child.url }}">{{ child.title | escape }}</a></li>
+                  {% endfor %}
+                </ul>
+              {% endif %}
+            </li>
+          {% endfor %}
+        {% else %}
+          <li><a class="men-drawer__link" href="/collections/men-new-arrivals">New Arrivals</a></li>
+          <li><a class="men-drawer__link" href="/collections/men-shirts">Shirts</a></li>
+          <li><a class="men-drawer__link" href="/collections/men-t-shirts">T-Shirts</a></li>
+          <li><a class="men-drawer__link" href="/collections/men-trousers">Trousers</a></li>
+          <li><a class="men-drawer__link" href="/collections/men-outerwear">Outerwear</a></li>
+          <li><a class="men-drawer__link" href="/collections/men-accessories">Accessories</a></li>
+        {% endif %}
+      </ul>
+    </div>
+  </dialog>
+</header>
+
+{% stylesheet %}
+  .men-header__cart-count {
+    position: absolute;
+    inset-block-start: 4px;
+    inset-inline-end: 2px;
+    min-width: 16px;
+    height: 16px;
+    padding-inline: 4px;
+    border-radius: 999px;
+    background-color: var(--men-charcoal, #181816);
+    color: #f6f5f2;
+    font-size: 0.62rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Men's Header",
+  "settings": []
+}
+{% endschema %}

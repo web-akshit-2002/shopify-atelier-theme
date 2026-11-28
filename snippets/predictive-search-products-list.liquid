@@ -6,9 +6,11 @@
   @param {string[]} [order_ids] - array of product ids
   @param {number} [limit] - limit of products to display
   @param {string} [products_test_id] - a playwright test id, used to differentiate empty state from 'real' search results
+  @param {string} [storefront_context] - 'women' | 'men' context for gender isolation
 {%- enddoc -%}
 {%- liquid
   assign recently_viewed_title_text = 'content.recently_viewed_products' | t
+  assign active_context = storefront_context | default: 'women'
 -%}
 <div
   id="predictive-search-products"
@@ -93,19 +95,23 @@
         assign limit = limit | default: 8
       %}
       {% for product in products limit: limit %}
-        <li
-          class="predictive-search-results__card predictive-search-results__card--product"
-          ref="resultsItems[]"
-        >
-          {% render 'resource-card',
-            resource_type: 'product',
-            resource: product,
-            image_width: 500,
-            image_hover: true,
-            image_aspect_ratio: '4 / 5',
-            product_view_context: 'search'
-          %}
-        </li>
+        {% capture is_allowed %}{% render 'is-product-allowed', product: product, storefront_context: active_context %}{% endcapture %}
+        {% assign is_allowed = is_allowed | strip %}
+        {% if is_allowed == 'true' %}
+          <li
+            class="predictive-search-results__card predictive-search-results__card--product"
+            ref="resultsItems[]"
+          >
+            {% render 'resource-card',
+              resource_type: 'product',
+              resource: product,
+              image_width: 500,
+              image_hover: true,
+              image_aspect_ratio: '4 / 5',
+              product_view_context: 'search'
+            %}
+          </li>
+        {% endif %}
       {% endfor %}
     </ul>
   {% endif %}

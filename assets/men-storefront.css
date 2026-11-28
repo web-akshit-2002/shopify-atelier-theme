@@ -1,0 +1,367 @@
+/* ==========================================================================
+   Independent Men's Storefront Design System
+   Loaded ONLY when storefront_context == 'men' and scoped to html[data-storefront="men"].
+   Zero impact on the existing Women's storefront.
+   ========================================================================== */
+
+html[data-storefront='men'] {
+  --men-bg: #f6f5f2;
+  --men-surface: #ffffff;
+  --men-surface-alt: #eceae4;
+  --men-ink: #111110;
+  --men-ink-muted: #5a5852;
+  --men-charcoal: #181816;
+  --men-graphite: #2b2b28;
+  --men-stone: #d8d5cc;
+  --men-border: rgba(17, 17, 16, 0.14);
+  --men-radius: 2px;
+  --men-font-display: 'Georgia', 'Times New Roman', serif;
+  --men-font-body: var(--font-body--family, 'Inter', system-ui, sans-serif);
+  --men-transition: 240ms cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Bridge Horizon theme variables inside Men's storefront */
+  --color-background: var(--men-bg);
+  --color-foreground: var(--men-ink);
+  --color-foreground-rgb: 17 17 16;
+  --color-border: var(--men-border);
+  --color-primary-button-background: var(--men-charcoal);
+  --color-primary-button-text: #f6f5f2;
+  --color-primary-button-border: var(--men-charcoal);
+}
+
+html[data-storefront='men'] body {
+  background-color: var(--men-bg);
+  background-image: none;
+  color: var(--men-ink);
+  font-family: var(--men-font-body);
+}
+
+/* Men's Storefront Header & Drawer */
+html[data-storefront='men'] .men-announcement {
+  background-color: var(--men-charcoal);
+  color: #f6f5f2;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-align: center;
+  padding-block: 0.6rem;
+  padding-inline: 1rem;
+}
+
+html[data-storefront='men'] .men-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background-color: rgba(246, 245, 242, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-block-end: 1px solid var(--men-border);
+  color: var(--men-ink);
+}
+
+html[data-storefront='men'] .men-header__inner {
+  max-width: 1440px;
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 1rem;
+  min-height: 64px;
+  padding-inline: clamp(1rem, 3.5vw, 3rem);
+}
+
+html[data-storefront='men'] .men-header__left {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+html[data-storefront='men'] .men-header__brand {
+  font-family: var(--men-font-display);
+  font-size: 1.25rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--men-ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+html[data-storefront='men'] .men-header__brand-sub {
+  font-family: var(--men-font-body);
+  font-size: 0.65rem;
+  letter-spacing: 0.18em;
+  color: var(--men-ink-muted);
+  margin-inline-start: 0.45rem;
+}
+
+html[data-storefront='men'] .men-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+html[data-storefront='men'] .men-nav__item {
+  position: relative;
+}
+
+html[data-storefront='men'] .men-nav__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding-block: 0.5rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--men-ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+html[data-storefront='men'] .men-nav__link:hover {
+  opacity: 0.68;
+}
+
+html[data-storefront='men'] .men-nav__mega {
+  display: none;
+  position: absolute;
+  inset-block-start: 100%;
+  inset-inline-start: 0;
+  min-width: 220px;
+  padding: 1rem 1.25rem;
+  background-color: var(--men-surface);
+  border: 1px solid var(--men-border);
+  box-shadow: 0 18px 40px rgba(17, 17, 16, 0.12);
+  list-style: none;
+  z-index: 50;
+}
+
+html[data-storefront='men'] .men-nav__item:hover .men-nav__mega,
+html[data-storefront='men'] .men-nav__item:focus-within .men-nav__mega {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+html[data-storefront='men'] .men-nav__mega a {
+  font-size: 0.82rem;
+  color: var(--men-ink-muted);
+  text-decoration: none;
+}
+
+html[data-storefront='men'] .men-nav__mega a:hover {
+  color: var(--men-ink);
+}
+
+html[data-storefront='men'] .men-header__right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.9rem;
+}
+
+html[data-storefront='men'] .men-header__icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  min-height: 40px;
+  background: transparent;
+  border: none;
+  color: var(--men-ink);
+  text-decoration: none;
+  cursor: pointer;
+  position: relative;
+}
+
+html[data-storefront='men'] .men-header__menu-btn {
+  display: none;
+}
+
+html[data-storefront='men'] .men-drawer {
+  padding: 0;
+  margin: 0;
+  border: none;
+  max-width: min(380px, 90vw);
+  width: 100%;
+  height: 100dvh;
+  max-height: 100dvh;
+  background-color: var(--men-bg);
+  color: var(--men-ink);
+}
+
+html[data-storefront='men'] .men-drawer::backdrop {
+  background-color: rgba(17, 17, 16, 0.55);
+  backdrop-filter: blur(4px);
+}
+
+html[data-storefront='men'] .men-drawer__inner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 1.25rem;
+  gap: 1.25rem;
+}
+
+html[data-storefront='men'] .men-drawer__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block-end: 1rem;
+  border-block-end: 1px solid var(--men-border);
+}
+
+html[data-storefront='men'] .men-drawer__close {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--men-border);
+  background: var(--men-surface);
+  color: var(--men-ink);
+  cursor: pointer;
+}
+
+html[data-storefront='men'] .men-drawer__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  overflow-y: auto;
+}
+
+html[data-storefront='men'] .men-drawer__link {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-block: 0.75rem;
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--men-ink);
+  text-decoration: none;
+  border-block-end: 1px solid var(--men-border);
+}
+
+html[data-storefront='men'] .men-drawer__sub {
+  list-style: none;
+  padding-inline-start: 1rem;
+  padding-block: 0.4rem;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+html[data-storefront='men'] .men-drawer__sub a {
+  font-size: 0.88rem;
+  color: var(--men-ink-muted);
+  text-decoration: none;
+  padding-block: 0.25rem;
+}
+
+/* Men's Footer */
+html[data-storefront='men'] .men-footer {
+  background-color: var(--men-charcoal);
+  color: #f6f5f2;
+  padding-block: clamp(3rem, 6vw, 4.5rem) 2rem;
+  padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+}
+
+html[data-storefront='men'] .men-footer__inner {
+  max-width: 1440px;
+  margin-inline: auto;
+}
+
+html[data-storefront='men'] .men-footer__grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+  gap: clamp(1.5rem, 3vw, 3rem);
+  padding-block-end: 2.5rem;
+  border-block-end: 1px solid rgba(246, 245, 242, 0.14);
+}
+
+html[data-storefront='men'] .men-footer__brand {
+  font-family: var(--men-font-display);
+  font-size: 1.35rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-block: 0 0.75rem;
+}
+
+html[data-storefront='men'] .men-footer__tagline {
+  color: rgba(246, 245, 242, 0.7);
+  line-height: 1.6;
+  max-width: 34ch;
+  font-size: 0.9rem;
+}
+
+html[data-storefront='men'] .men-footer__heading {
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(246, 245, 242, 0.55);
+  margin-block: 0 1rem;
+}
+
+html[data-storefront='men'] .men-footer__links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+html[data-storefront='men'] .men-footer__links a {
+  color: #f6f5f2;
+  text-decoration: none;
+  font-size: 0.88rem;
+  opacity: 0.85;
+}
+
+html[data-storefront='men'] .men-footer__links a:hover {
+  opacity: 1;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+html[data-storefront='men'] .men-footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-block-start: 1.5rem;
+  font-size: 0.78rem;
+  color: rgba(246, 245, 242, 0.6);
+}
+
+@media (max-width: 1023px) {
+  html[data-storefront='men'] .men-header__inner {
+    grid-template-columns: auto 1fr auto;
+  }
+
+  html[data-storefront='men'] .men-nav,
+  html[data-storefront='men'] .men-header__desktop-switcher {
+    display: none;
+  }
+
+  html[data-storefront='men'] .men-header__menu-btn {
+    display: inline-flex;
+  }
+
+  html[data-storefront='men'] .men-footer__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  html[data-storefront='men'] .men-footer__grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,95 @@
+{% comment %}
+  Section contract: Men's Brand Pillars & Trust Highlights.
+  Displays 4 configurable brand service highlights for the Men's storefront.
+{% endcomment %}
+
+<section class="men-pillars" aria-label="Brand assurances">
+  <div class="men-pillars__inner">
+    {% for block in section.blocks %}
+      <div class="men-pillars__item" {{ block.shopify_attributes }}>
+        <h3 class="men-pillars__title">{{ block.settings.title | escape }}</h3>
+        <p class="men-pillars__text">{{ block.settings.text | escape }}</p>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+{% stylesheet %}
+  .men-pillars {
+    padding-block: clamp(2.5rem, 5vw, 4rem);
+    padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+    border-block-start: 1px solid var(--men-border, rgba(17, 17, 16, 0.14));
+    background-color: var(--men-bg, #f6f5f2);
+  }
+
+  .men-pillars__inner {
+    max-width: 1440px;
+    margin-inline: auto;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  .men-pillars__item {
+    padding: 1.25rem;
+    background-color: var(--men-surface, #ffffff);
+    border: 1px solid var(--men-border, rgba(17, 17, 16, 0.14));
+  }
+
+  .men-pillars__title {
+    font-size: 0.88rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin: 0 0 0.45rem;
+  }
+
+  .men-pillars__text {
+    font-size: 0.88rem;
+    line-height: 1.55;
+    color: var(--men-ink-muted, #5a5852);
+    margin: 0;
+  }
+
+  @media (max-width: 900px) {
+    .men-pillars__inner {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 540px) {
+    .men-pillars__inner {
+      grid-template-columns: 1fr;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:men_storefront.pillars_name",
+  "blocks": [
+    {
+      "type": "pillar",
+      "name": "t:atelier.pillar_name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "t:atelier.pillar_title"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "t:atelier.pillar_text"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [
+    {
+      "name": "t:men_storefront.pillars_name"
+    }
+  ]
+}
+{% endschema %}

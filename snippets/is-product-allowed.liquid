@@ -1,0 +1,25 @@
+{%- doc -%}
+  Outputs 'true' if the given product is permitted in the active storefront_context,
+  or 'false' otherwise. Never relies on product titles/names.
+
+  @param {object} product - Shopify product object
+  @param {string} storefront_context - 'women' | 'men'
+{%- enddoc -%}
+{%- liquid
+  assign prod_gender = product.metafields.custom.storefront_gender.value | downcase | strip
+  assign allowed = false
+
+  if storefront_context == 'men'
+    if prod_gender == 'men'
+      assign allowed = true
+    endif
+  else
+    if prod_gender == 'women'
+      assign allowed = true
+    elsif prod_gender == blank and settings.allow_unclassified_in_women
+      assign allowed = true
+    endif
+  endif
+
+  echo allowed
+-%}

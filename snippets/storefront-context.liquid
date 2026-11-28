@@ -1,0 +1,42 @@
+{% doc %}
+  Determines the active storefront context ('women' or 'men') from the current
+  Shopify route, template suffix, and resource metafield (custom.storefront_gender).
+  Cookies/localStorage are never used as the primary source of truth.
+
+  Outputs:
+  - storefront_context: 'women' | 'men'
+  - men_homepage_url: URL to the Men's storefront landing page
+{% enddoc %}
+
+{% liquid
+  assign storefront_context = 'women'
+  assign men_homepage_url = settings.men_homepage.url | default: '/pages/men'
+
+  if request.page_type == 'page'
+    assign page_gender = page.metafields.custom.storefront_gender.value | downcase | strip
+    if page.handle == 'men' or template.suffix == 'men' or page_gender == 'men'
+      assign storefront_context = 'men'
+    endif
+  elsif request.page_type == 'collection'
+    assign col_gender = collection.metafields.custom.storefront_gender.value | downcase | strip
+    assign handle_prefix = collection.handle | slice: 0, 4
+    if template.suffix == 'men' or col_gender == 'men' or collection.handle == 'men' or handle_prefix == 'men-'
+      assign storefront_context = 'men'
+    endif
+  elsif request.page_type == 'product'
+    assign prod_gender = product.metafields.custom.storefront_gender.value | downcase | strip
+    if template.suffix == 'men' or prod_gender == 'men'
+      assign storefront_context = 'men'
+    elsif prod_gender == blank and collection != blank
+      assign parent_col_gender = collection.metafields.custom.storefront_gender.value | downcase | strip
+      assign parent_prefix = collection.handle | slice: 0, 4
+      if collection.handle == 'men' or parent_prefix == 'men-' or parent_col_gender == 'men'
+        assign storefront_context = 'men'
+      endif
+    endif
+  elsif request.page_type == 'search'
+    if template.suffix == 'men'
+      assign storefront_context = 'men'
+    endif
+  endif
+%}

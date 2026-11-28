@@ -1,0 +1,96 @@
+{% doc %}
+  Renders the global Women | Men storefront navigation switcher.
+  Highlights the active storefront via aria-current="page".
+
+  @param {string} storefront_context - Current active context ('women' or 'men')
+  @param {string} [variant] - 'header' | 'drawer' | 'men-header'
+  @param {string} [men_url] - Optional URL override for Men's homepage
+{% enddoc %}
+
+{% liquid
+  assign ctx = storefront_context | default: 'women'
+  assign target_men_url = men_url | default: settings.men_homepage.url | default: '/pages/men'
+  assign switcher_variant = variant | default: 'header'
+%}
+
+<nav
+  class="storefront-switcher storefront-switcher--{{ switcher_variant }}"
+  aria-label="{{ 'storefront.switcher_label' | t }}"
+>
+  <a
+    href="{{ routes.root_url }}"
+    class="storefront-switcher__link{% if ctx == 'women' %} is-active{% endif %}"
+    {% if ctx == 'women' %}
+      aria-current="page"
+    {% endif %}
+    data-storefront-target="women"
+  >
+    {{ 'storefront.women' | t }}
+  </a>
+  <span class="storefront-switcher__divider" aria-hidden="true">/</span>
+  <a
+    href="{{ target_men_url }}"
+    class="storefront-switcher__link{% if ctx == 'men' %} is-active{% endif %}"
+    {% if ctx == 'men' %}
+      aria-current="page"
+    {% endif %}
+    data-storefront-target="men"
+  >
+    {{ 'storefront.men' | t }}
+  </a>
+</nav>
+
+{% stylesheet %}
+  .storefront-switcher {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.25rem 0.65rem;
+    border: 1px solid rgb(var(--color-foreground-rgb, 20 20 19) / 0.16);
+    border-radius: 999px;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .storefront-switcher--drawer {
+    display: flex;
+    justify-content: center;
+    width: fit-content;
+    margin-block: 0.75rem;
+    margin-inline: auto;
+  }
+
+  .storefront-switcher__link {
+    color: inherit;
+    text-decoration: none;
+    opacity: 0.62;
+    padding: 0.25rem 0.4rem;
+    font-weight: 500;
+    transition: opacity 0.2s ease;
+  }
+
+  .storefront-switcher__link:hover {
+    opacity: 1;
+  }
+
+  .storefront-switcher__link.is-active {
+    opacity: 1;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .storefront-switcher__divider {
+    opacity: 0.35;
+  }
+
+  @media (max-width: 749px) {
+    .storefront-switcher--header {
+      padding: 0.2rem 0.5rem;
+      font-size: 0.68rem;
+      gap: 0.3rem;
+    }
+  }
+{% endstylesheet %}

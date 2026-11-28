@@ -1,0 +1,238 @@
+{% comment %}
+  Section contract: Men's Shop by Category Grid.
+  Merchant-configurable category tiles (Shirts, T-Shirts, Trousers, Jackets,
+  Footwear, Accessories, etc.) linking directly to Men's collections.
+{% endcomment %}
+
+<section class="men-categories" aria-labelledby="men-cat-heading-{{ section.id }}">
+  <div class="men-categories__inner">
+    <header class="men-section-header">
+      <div>
+        {% if section.settings.eyebrow != blank %}
+          <p class="men-section-header__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+        {% endif %}
+        <h2 id="men-cat-heading-{{ section.id }}" class="men-section-header__title">
+          {{ section.settings.heading | escape }}
+        </h2>
+      </div>
+      {% if section.settings.cta_label != blank and section.settings.cta_link != blank %}
+        <a class="men-section-header__link" href="{{ section.settings.cta_link | escape }}">
+          {{ section.settings.cta_label | escape }}
+        </a>
+      {% endif %}
+    </header>
+
+    <div class="men-categories__grid">
+      {% for block in section.blocks %}
+        {% liquid
+          assign target_url = block.settings.collection.url | default: block.settings.link | default: '#'
+          assign tile_title = block.settings.title | default: block.settings.collection.title
+        %}
+        <a class="men-cat-tile" href="{{ target_url }}" {{ block.shopify_attributes }}>
+          <div class="men-cat-tile__media">
+            {% if block.settings.image != blank %}
+              {{
+                block.settings.image
+                | image_url: width: 800
+                | image_tag:
+                  widths: '360, 540, 800',
+                  sizes: '(min-width: 1024px) 16vw, (min-width: 640px) 32vw, 46vw',
+                  loading: 'lazy',
+                  alt: tile_title
+              }}
+            {% elsif block.settings.collection.featured_image != blank %}
+              {{
+                block.settings.collection.featured_image
+                | image_url: width: 800
+                | image_tag:
+                  widths: '360, 540, 800',
+                  sizes: '(min-width: 1024px) 16vw, (min-width: 640px) 32vw, 46vw',
+                  loading: 'lazy',
+                  alt: tile_title
+              }}
+            {% elsif block.settings.fallback_image_url != blank %}
+              <img
+                src="{{ block.settings.fallback_image_url | escape }}"
+                alt="{{ tile_title | escape }}"
+                width="600"
+                height="750"
+                loading="lazy"
+              >
+            {% endif %}
+          </div>
+          <span class="men-cat-tile__title">{{ tile_title | escape }}</span>
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .men-categories {
+    padding-block: clamp(2.5rem, 5vw, 4.5rem);
+    padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+    background-color: var(--men-bg, #f6f5f2);
+  }
+
+  .men-categories__inner {
+    max-width: 1440px;
+    margin-inline: auto;
+  }
+
+  .men-section-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1rem;
+    margin-block-end: 1.75rem;
+  }
+
+  .men-section-header__eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--men-ink-muted, #5a5852);
+    margin-block: 0 0.45rem;
+  }
+
+  .men-section-header__title {
+    font-family: var(--men-font-display, Georgia, serif);
+    font-size: clamp(1.65rem, 3vw, 2.5rem);
+    font-weight: 500;
+    margin: 0;
+  }
+
+  .men-section-header__link {
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--men-ink, #111110);
+    text-decoration: none;
+    border-block-end: 1px solid currentColor;
+    padding-block: 0.35rem;
+  }
+
+  .men-categories__grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .men-cat-tile {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    text-decoration: none;
+    color: var(--men-ink, #111110);
+  }
+
+  .men-cat-tile__media {
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border-radius: 2px;
+    background-color: var(--men-surface-alt, #eceae4);
+  }
+
+  .men-cat-tile__media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .men-cat-tile:hover .men-cat-tile__media img {
+    transform: scale(1.04);
+  }
+
+  .men-cat-tile__title {
+    font-size: 0.84rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 1024px) {
+    .men-categories__grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 600px) {
+    .men-categories__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:men_storefront.category_grid_name",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:atelier.eyebrow",
+      "default": "Curated Departments"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:atelier.heading",
+      "default": "Shop by Category"
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "t:atelier.primary_cta_label",
+      "default": "View All"
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "t:atelier.primary_cta_link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "t:men_storefront.category_block",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "t:atelier.heading"
+        },
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "t:atelier.collection"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "t:atelier.primary_cta_link"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:atelier.item_image"
+        },
+        {
+          "type": "url",
+          "id": "fallback_image_url",
+          "label": "t:atelier.item_image_url"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presets": [
+    {
+      "name": "t:men_storefront.category_grid_name"
+    }
+  ]
+}
+{% endschema %}

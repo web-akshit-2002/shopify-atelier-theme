@@ -409,5 +409,18 @@
     "close_modal": "Close quick view",
     "filter_by_category": "Filter by category",
     "shop_collection": "Explore collection"
+  },
+  "storefront": {
+    "switcher_label": "Storefront",
+    "women": "Women",
+    "men": "Men",
+    "men_empty_collection": "No Men's pieces are currently available in this collection.",
+    "men_empty_search": "No Men's products matched your search.",
+    "men_search_placeholder": "Search Men's collection...",
+    "men_newsletter_heading": "Join the Men's Atelier",
+    "men_newsletter_subtext": "Private access to seasonal tailoring drops and archival releases.",
+    "men_newsletter_placeholder": "Enter your email",
+    "men_newsletter_submit": "Subscribe",
+    "men_newsletter_success": "Thank you for subscribing to the Men's Atelier."
   }
 }

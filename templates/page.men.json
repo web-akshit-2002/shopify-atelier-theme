@@ -1,0 +1,182 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "men_hero": {
+      "type": "men-hero",
+      "settings": {
+        "eyebrow": "Menswear · Autumn / Winter",
+        "heading": "Precision tailoring for the modern wardrobe.",
+        "subheading": "Structured wool coats, fine-gauge merino knitwear, and architectural shirting built for longevity.",
+        "primary_label": "Shop New Arrivals",
+        "primary_link": "/collections/men-new-arrivals",
+        "secondary_label": "Explore All Men",
+        "secondary_link": "/collections/men",
+        "fallback_image_url": "https://images.unsplash.com/photo-1507679799987-c73779587ccf?fit=crop&w=1600&q=85&fm=jpg"
+      }
+    },
+    "men_categories": {
+      "type": "men-category-grid",
+      "settings": {
+        "eyebrow": "Curated Departments",
+        "heading": "Shop by Category",
+        "cta_label": "All Men's Collections",
+        "cta_link": "/collections/men"
+      },
+      "blocks": {
+        "cat_shirts": {
+          "type": "category",
+          "settings": {
+            "title": "Shirts",
+            "link": "/collections/men-shirts",
+            "fallback_image_url": "https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?fit=crop&w=700&q=80&fm=jpg"
+          }
+        },
+        "cat_tshirts": {
+          "type": "category",
+          "settings": {
+            "title": "T-Shirts",
+            "link": "/collections/men-t-shirts",
+            "fallback_image_url": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?fit=crop&w=700&q=80&fm=jpg"
+          }
+        },
+        "cat_trousers": {
+          "type": "category",
+          "settings": {
+            "title": "Trousers",
+            "link": "/collections/men-trousers",
+            "fallback_image_url": "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?fit=crop&w=700&q=80&fm=jpg"
+          }
+        },
+        "cat_outerwear": {
+          "type": "category",
+          "settings": {
+            "title": "Outerwear",
+            "link": "/collections/men-outerwear",
+            "fallback_image_url": "https://images.unsplash.com/photo-1593030761757-71fae45fa0e7?fit=crop&w=700&q=80&fm=jpg"
+          }
+        },
+        "cat_knitwear": {
+          "type": "category",
+          "settings": {
+            "title": "Knitwear",
+            "link": "/collections/men-knitwear",
+            "fallback_image_url": "https://images.unsplash.com/photo-1617137968427-85924c800a22?fit=crop&w=700&q=80&fm=jpg"
+          }
+        },
+        "cat_accessories": {
+          "type": "category",
+          "settings": {
+            "title": "Accessories",
+            "link": "/collections/men-accessories",
+            "fallback_image_url": "https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?fit=crop&w=700&q=80&fm=jpg"
+          }
+        }
+      },
+      "block_order": [
+        "cat_shirts",
+        "cat_tshirts",
+        "cat_trousers",
+        "cat_outerwear",
+        "cat_knitwear",
+        "cat_accessories"
+      ]
+    },
+    "men_new_arrivals": {
+      "type": "men-product-rail",
+      "settings": {
+        "eyebrow": "01 / Just Landed",
+        "heading": "New Arrivals",
+        "layout_style": "grid",
+        "max_products": 4,
+        "cta_label": "Shop New Arrivals"
+      }
+    },
+    "men_campaign": {
+      "type": "men-editorial-campaign",
+      "settings": {
+        "eyebrow": "Seasonal Campaign",
+        "heading": "The Architectural Tailoring Edit",
+        "text": "Unstructured wool blazers, pleated flannel trousers, and tonal layering pieces cut for effortless movement.",
+        "cta_label": "Shop the Look",
+        "cta_link": "/collections/men-formal-wear",
+        "fallback_image_url": "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?fit=crop&w=1400&q=85&fm=jpg"
+      }
+    },
+    "men_trending": {
+      "type": "men-product-rail",
+      "settings": {
+        "eyebrow": "02 / Most Requested",
+        "heading": "Trending Now",
+        "layout_style": "carousel",
+        "max_products": 8,
+        "cta_label": "Explore Trending"
+      }
+    },
+    "men_essentials": {
+      "type": "men-product-rail",
+      "settings": {
+        "eyebrow": "03 / Daily Foundations",
+        "heading": "Everyday Essentials",
+        "layout_style": "grid",
+        "max_products": 4,
+        "cta_label": "Shop Essentials"
+      }
+    },
+    "men_pillars": {
+      "type": "men-brand-pillars",
+      "blocks": {
+        "p_1": {
+          "type": "pillar",
+          "settings": {
+            "title": "Heritage Fabrics",
+            "text": "Super 120s wool, extra-fine merino, and long-staple Supima cotton."
+          }
+        },
+        "p_2": {
+          "type": "pillar",
+          "settings": {
+            "title": "Express Dispatch",
+            "text": "Complimentary insured delivery on Men's orders above ₹4,999."
+          }
+        },
+        "p_3": {
+          "type": "pillar",
+          "settings": {
+            "title": "14-Day Returns",
+            "text": "Seamless doorstep pickup and instant exchanges on unworn pieces."
+          }
+        },
+        "p_4": {
+          "type": "pillar",
+          "settings": {
+            "title": "Tailored Fit",
+            "text": "Precision pattern-grading designed for clean structure and comfort."
+          }
+        }
+      },
+      "block_order": [
+        "p_1",
+        "p_2",
+        "p_3",
+        "p_4"
+      ]
+    }
+  },
+  "order": [
+    "men_hero",
+    "men_categories",
+    "men_new_arrivals",
+    "men_campaign",
+    "men_trending",
+    "men_essentials",
+    "men_pillars"
+  ]
+}

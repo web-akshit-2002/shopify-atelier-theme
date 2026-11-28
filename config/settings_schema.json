@@ -2117,5 +2117,50 @@
         "default": "equal-width-buttons"
       }
     ]
+  },
+  {
+    "name": "t:men_storefront.settings_group",
+    "settings": [
+      {
+        "type": "page",
+        "id": "men_homepage",
+        "label": "t:men_storefront.homepage_page"
+      },
+      {
+        "type": "link_list",
+        "id": "men_menu",
+        "label": "t:men_storefront.navigation_menu",
+        "default": "main-menu"
+      },
+      {
+        "type": "text",
+        "id": "men_announcement_text",
+        "label": "t:men_storefront.announcement_text",
+        "default": "Complimentary express shipping on Men's orders over ₹4,999 · Autumn/Winter Tailoring"
+      },
+      {
+        "type": "link_list",
+        "id": "men_footer_menu_1",
+        "label": "t:men_storefront.footer_menu_1"
+      },
+      {
+        "type": "link_list",
+        "id": "men_footer_menu_2",
+        "label": "t:men_storefront.footer_menu_2"
+      },
+      {
+        "type": "text",
+        "id": "men_brand_tagline",
+        "label": "t:men_storefront.brand_tagline",
+        "default": "Architectural tailoring, heritage wool, and modern essentials crafted for men."
+      },
+      {
+        "type": "checkbox",
+        "id": "allow_unclassified_in_women",
+        "label": "t:men_storefront.allow_unclassified_in_women",
+        "info": "t:men_storefront.allow_unclassified_in_women_info",
+        "default": true
+      }
+    ]
   }
 ]

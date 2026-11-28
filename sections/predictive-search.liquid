@@ -67,9 +67,10 @@
         {%- if search_results_count > 0 -%}
           {% if predictive_search.resources.products.size > 0 %}
             {%- liquid
+              render 'storefront-context'
               assign title = 'content.search_results_resource_products' | t
               assign products = predictive_search.resources.products
-              render 'predictive-search-products-list', title: title, products: products
+              render 'predictive-search-products-list', title: title, products: products, storefront_context: storefront_context
             -%}
           {% endif %}
 

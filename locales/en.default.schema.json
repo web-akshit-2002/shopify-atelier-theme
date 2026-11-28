@@ -1303,5 +1303,28 @@
     "pillar_title": "Pillar title",
     "pillar_text": "Pillar description",
     "theme_switcher_name": "Theme Switcher"
+  },
+  "men_storefront": {
+    "settings_group": "Men's Storefront",
+    "homepage_page": "Men's landing page",
+    "navigation_menu": "Men's navigation menu",
+    "announcement_text": "Men's announcement text",
+    "footer_menu_1": "Men's footer menu (Column 1)",
+    "footer_menu_2": "Men's footer menu (Column 2)",
+    "brand_tagline": "Men's footer brand tagline",
+    "allow_unclassified_in_women": "Show unclassified products in Women's storefront",
+    "allow_unclassified_in_women_info": "Preserves visibility for existing Women's products before custom.storefront_gender is set. Unclassified products never appear in Men's storefront.",
+    "hero_name": "Men's Editorial Hero",
+    "category_grid_name": "Men's Shop by Category",
+    "product_rail_name": "Men's Product Showcase",
+    "campaign_name": "Men's Editorial Campaign",
+    "pillars_name": "Men's Brand Pillars & Newsletter",
+    "collection_name": "Men's Collection Grid",
+    "product_name": "Men's Product Information",
+    "category_block": "Category tile",
+    "layout_style": "Layout style",
+    "layout_grid": "4-Column Grid",
+    "layout_carousel": "Horizontal Scroll",
+    "show_newsletter": "Show newsletter signup"
   }
 }

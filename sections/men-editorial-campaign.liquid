@@ -1,0 +1,172 @@
+{% comment %}
+  Section contract: Men's Editorial Campaign / Shop the Look.
+  Configurable split editorial banner for seasonal campaigns or featured tailoring edits.
+{% endcomment %}
+
+<section class="men-campaign" aria-label="{{ section.settings.heading | escape }}">
+  <div class="men-campaign__inner">
+    <div class="men-campaign__media">
+      {% if section.settings.image != blank %}
+        {{
+          section.settings.image
+          | image_url: width: 1400
+          | image_tag:
+            widths: '540, 900, 1400',
+            sizes: '(min-width: 900px) 52vw, 100vw',
+            loading: 'lazy',
+            alt: section.settings.heading
+        }}
+      {% elsif section.settings.fallback_image_url != blank %}
+        <img
+          src="{{ section.settings.fallback_image_url | escape }}"
+          alt="{{ section.settings.heading | escape }}"
+          width="1200"
+          height="900"
+          loading="lazy"
+        >
+      {% endif %}
+    </div>
+
+    <div class="men-campaign__body">
+      {% if section.settings.eyebrow != blank %}
+        <p class="men-campaign__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {% endif %}
+      <h2 class="men-campaign__heading">{{ section.settings.heading | escape }}</h2>
+      {% if section.settings.text != blank %}
+        <p class="men-campaign__text">{{ section.settings.text | escape }}</p>
+      {% endif %}
+      {% if section.settings.cta_label != blank %}
+        <a class="men-campaign__cta" href="{{ section.settings.cta_link | default: '/collections/men' | escape }}">
+          {{ section.settings.cta_label | escape }}
+        </a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .men-campaign {
+    padding-block: clamp(2.5rem, 5vw, 4.5rem);
+    padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+    background-color: var(--men-surface-alt, #eceae4);
+  }
+
+  .men-campaign__inner {
+    max-width: 1440px;
+    margin-inline: auto;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: clamp(1.5rem, 4vw, 4rem);
+    align-items: center;
+  }
+
+  .men-campaign__media {
+    aspect-ratio: 16 / 11;
+    overflow: hidden;
+    border-radius: 2px;
+    background-color: var(--men-stone, #d8d5cc);
+  }
+
+  .men-campaign__media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .men-campaign__eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--men-ink-muted, #5a5852);
+    margin-block: 0 0.65rem;
+  }
+
+  .men-campaign__heading {
+    font-family: var(--men-font-display, Georgia, serif);
+    font-size: clamp(1.75rem, 3.2vw, 2.75rem);
+    font-weight: 500;
+    line-height: 1.1;
+    margin-block: 0 1rem;
+  }
+
+  .men-campaign__text {
+    line-height: 1.65;
+    color: var(--men-ink-muted, #5a5852);
+    max-width: 44ch;
+    margin-block: 0 1.75rem;
+  }
+
+  .men-campaign__cta {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: 1.5rem;
+    background-color: var(--men-charcoal, #181816);
+    color: #f6f5f2;
+    text-decoration: none;
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    border-radius: 2px;
+  }
+
+  @media (max-width: 900px) {
+    .men-campaign__inner {
+      grid-template-columns: 1fr;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:men_storefront.campaign_name",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:atelier.eyebrow",
+      "default": "Seasonal Campaign"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:atelier.heading",
+      "default": "The Architectural Tailoring Edit"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "t:atelier.subheading",
+      "default": "Unstructured wool blazers, pleated flannel trousers, and tonal layering pieces cut for effortless movement."
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "t:atelier.primary_cta_label",
+      "default": "Shop the Look"
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "t:atelier.primary_cta_link"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:atelier.hero_image"
+    },
+    {
+      "type": "url",
+      "id": "fallback_image_url",
+      "label": "t:atelier.hero_image_url"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:men_storefront.campaign_name"
+    }
+  ]
+}
+{% endschema %}

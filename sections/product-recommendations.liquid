@@ -95,19 +95,24 @@
           assign products = recommendations.products
         endif
       %}
+      {% render 'storefront-context' %}
       {% capture list_items %}
         {% for product in products limit: section.settings.max_products %}
-          <div class="resource-list__item">
-            {% content_for 'block',
-              type: '_product-card',
-              id: 'static-product-card',
-              closest.product: product,
-              product_view_context: 'recommendation'
-            %}
-          </div>
-          {% unless forloop.last %}
-            <!--@list/split-->
-          {% endunless %}
+          {% capture is_allowed %}{% render 'is-product-allowed', product: product, storefront_context: storefront_context %}{% endcapture %}
+          {% assign is_allowed = is_allowed | strip %}
+          {% if is_allowed == 'true' or section.settings.product == blank %}
+            <div class="resource-list__item">
+              {% content_for 'block',
+                type: '_product-card',
+                id: 'static-product-card',
+                closest.product: product,
+                product_view_context: 'recommendation'
+              %}
+            </div>
+            {% unless forloop.last %}
+              <!--@list/split-->
+            {% endunless %}
+          {% endif %}
         {% endfor %}
       {% endcapture %}
 

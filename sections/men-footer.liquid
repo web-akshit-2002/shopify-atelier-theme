@@ -1,0 +1,143 @@
+{% comment %}
+  Section contract: Dedicated Men's Storefront Footer.
+  Rendered exclusively when storefront_context == 'men'. Uses global
+  settings.men_footer_menu_1, settings.men_footer_menu_2, and settings.men_brand_tagline.
+{% endcomment %}
+
+{% liquid
+  assign menu_1 = linklists[settings.men_footer_menu_1]
+  assign menu_2 = linklists[settings.men_footer_menu_2]
+  assign men_url = settings.men_homepage.url | default: '/pages/men'
+%}
+
+<footer class="men-footer" role="contentinfo">
+  <div class="men-footer__inner">
+    <div class="men-footer__grid">
+      <div>
+        <p class="men-footer__brand">{{ shop.name | escape }} · MEN</p>
+        <p class="men-footer__tagline">
+          {{ settings.men_brand_tagline | default: 'Architectural tailoring, heritage wool, and modern essentials crafted for men.' | escape }}
+        </p>
+      </div>
+
+      <div>
+        <h2 class="men-footer__heading">{{ menu_1.title | default: 'Collections' | escape }}</h2>
+        <ul class="men-footer__links" role="list">
+          {% if menu_1 != blank and menu_1.links.size > 0 %}
+            {% for link in menu_1.links %}
+              <li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>
+            {% endfor %}
+          {% else %}
+            <li><a href="{{ men_url }}">Men's Home</a></li>
+            <li><a href="/collections/men-new-arrivals">New Arrivals</a></li>
+            <li><a href="/collections/men-shirts">Shirts & Tailoring</a></li>
+            <li><a href="/collections/men-trousers">Trousers & Denim</a></li>
+          {% endif %}
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="men-footer__heading">{{ menu_2.title | default: 'Client Services' | escape }}</h2>
+        <ul class="men-footer__links" role="list">
+          {% if menu_2 != blank and menu_2.links.size > 0 %}
+            {% for link in menu_2.links %}
+              <li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>
+            {% endfor %}
+          {% else %}
+            <li><a href="{{ routes.search_url }}?view=men&type=product">Search Men's Catalog</a></li>
+            <li><a href="{{ routes.account_url }}">Account</a></li>
+            <li><a href="{{ routes.cart_url }}">Shopping Bag</a></li>
+            <li><a href="{{ routes.root_url }}">Visit Women's Storefront</a></li>
+          {% endif %}
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="men-footer__heading">{{ 'storefront.men_newsletter_heading' | t }}</h2>
+        <p class="men-footer__tagline">{{ 'storefront.men_newsletter_subtext' | t }}</p>
+        {% form 'customer', class: 'men-footer__form' %}
+          <input type="hidden" name="contact[tags]" value="newsletter,men-storefront">
+          <div class="men-footer__input-row">
+            <label for="MenFooterEmail" class="visually-hidden">{{ 'storefront.men_newsletter_placeholder' | t }}</label>
+            <input
+              id="MenFooterEmail"
+              type="email"
+              name="contact[email]"
+              required
+              autocomplete="email"
+              placeholder="{{ 'storefront.men_newsletter_placeholder' | t }}"
+              class="men-footer__input"
+            >
+            <button type="submit" class="men-footer__submit">
+              {{ 'storefront.men_newsletter_submit' | t }}
+            </button>
+          </div>
+          {% if form.posted_successfully? %}
+            <p class="men-footer__success">{{ 'storefront.men_newsletter_success' | t }}</p>
+          {% endif %}
+        {% endform %}
+      </div>
+    </div>
+
+    <div class="men-footer__bottom">
+      <p>&copy; {{ 'now' | date: '%Y' }} {{ shop.name | escape }}. All rights reserved.</p>
+      <p>
+        <a href="{{ routes.root_url }}" style="color: inherit;">{{ 'storefront.women' | t }}</a>
+        &nbsp;/&nbsp;
+        <a href="{{ men_url }}" style="color: inherit;">{{ 'storefront.men' | t }}</a>
+      </p>
+    </div>
+  </div>
+</footer>
+
+{% stylesheet %}
+  .men-footer__form {
+    margin-block-start: 1rem;
+  }
+
+  .men-footer__input-row {
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .men-footer__input {
+    flex: 1;
+    min-width: 0;
+    padding: 0.7rem 0.85rem;
+    background-color: rgba(246, 245, 242, 0.08);
+    border: 1px solid rgba(246, 245, 242, 0.25);
+    color: #f6f5f2;
+    border-radius: 2px;
+    font-size: 0.85rem;
+  }
+
+  .men-footer__input::placeholder {
+    color: rgba(246, 245, 242, 0.55);
+  }
+
+  .men-footer__submit {
+    padding: 0.7rem 1.15rem;
+    background-color: #f6f5f2;
+    color: #181816;
+    border: none;
+    border-radius: 2px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  .men-footer__success {
+    margin-block: 0.6rem 0;
+    font-size: 0.82rem;
+    color: #d8d5cc;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Men's Footer",
+  "settings": []
+}
+{% endschema %}
