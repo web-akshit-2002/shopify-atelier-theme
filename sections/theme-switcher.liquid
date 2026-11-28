@@ -1,0 +1,241 @@
+{% comment %}
+  Section contract: Theme Switcher.
+  Dedicated interactive section displaying all themes from theme-config.js
+  as accessible preview cards with mini color swatches. Selecting a card
+  updates data-theme on <html> via ThemeProvider with a 300ms transition.
+  @example
+  Add to templates/index.json or any page template.
+{% endcomment %}
+
+<script type="module">
+  import '@theme/theme-switcher';
+</script>
+
+<section
+  id="theme-switcher-{{ section.id }}"
+  class="theme-switcher-section"
+  aria-labelledby="theme-switcher-heading-{{ section.id }}"
+>
+  <theme-switcher class="theme-switcher">
+    <div class="theme-switcher__header">
+      <div>
+        {% if section.settings.eyebrow != blank %}
+          <p class="theme-switcher__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+        {% endif %}
+        <h2 id="theme-switcher-heading-{{ section.id }}" class="theme-switcher__title">
+          {{ section.settings.heading | escape }}
+        </h2>
+        {% if section.settings.subheading != blank %}
+          <p class="theme-switcher__subtitle">{{ section.settings.subheading | escape }}</p>
+        {% endif %}
+      </div>
+
+      <p class="theme-switcher__status" ref="status" aria-live="polite"></p>
+    </div>
+
+    <div
+      class="theme-switcher__grid"
+      ref="grid"
+      role="group"
+      aria-label="{{ section.settings.heading | escape }}"
+    ></div>
+  </theme-switcher>
+</section>
+
+{% stylesheet %}
+  .theme-switcher-section {
+    background-color: var(--theme-surface-alt);
+    color: var(--theme-text);
+    padding-block: clamp(2rem, 4vw, 3.25rem);
+    padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+    border-block: var(--theme-border-width) solid var(--theme-border);
+    backdrop-filter: var(--theme-backdrop);
+    -webkit-backdrop-filter: var(--theme-backdrop);
+    transition:
+      background-color var(--theme-transition),
+      color var(--theme-transition),
+      border-color var(--theme-transition);
+  }
+
+  .theme-switcher {
+    display: block;
+    max-width: 1440px;
+    margin-inline: auto;
+  }
+
+  .theme-switcher__header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1rem;
+    margin-block-end: 1.5rem;
+  }
+
+  .theme-switcher__eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--theme-accent);
+    margin-block: 0 0.45rem;
+  }
+
+  .theme-switcher__title {
+    font-family: var(--theme-font-display);
+    font-size: clamp(1.35rem, 2.4vw, 2rem);
+    font-weight: 500;
+    margin: 0;
+    color: var(--theme-text);
+  }
+
+  .theme-switcher__subtitle {
+    margin-block: 0.45rem 0;
+    font-size: 0.92rem;
+    color: var(--theme-text-muted);
+    max-width: 56ch;
+  }
+
+  .theme-switcher__status {
+    margin: 0;
+    font-size: 0.76rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--theme-text-muted);
+  }
+
+  .theme-switcher__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+  }
+
+  .theme-card {
+    appearance: none;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 0.9rem;
+    text-align: start;
+    padding: 1rem 1.15rem;
+    background-color: var(--theme-surface);
+    color: var(--theme-text);
+    border: var(--theme-border-width) solid var(--theme-border);
+    border-radius: var(--theme-radius);
+    box-shadow: var(--theme-shadow);
+    backdrop-filter: var(--theme-backdrop);
+    -webkit-backdrop-filter: var(--theme-backdrop);
+    cursor: pointer;
+    font-family: var(--theme-font-body);
+    transition:
+      transform var(--theme-transition),
+      box-shadow var(--theme-transition),
+      border-color var(--theme-transition),
+      background-color var(--theme-transition),
+      border-radius var(--theme-transition);
+  }
+
+  .theme-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--theme-shadow-hover);
+    border-color: var(--theme-accent);
+  }
+
+  .theme-card:focus-visible {
+    outline: 2px solid var(--theme-accent);
+    outline-offset: 3px;
+  }
+
+  .theme-card.is-active {
+    border-color: var(--theme-accent);
+    box-shadow: var(--theme-shadow-hover);
+  }
+
+  .theme-card__swatches {
+    display: grid;
+    grid-template-columns: repeat(2, 14px);
+    gap: 3px;
+    padding: 4px;
+    border-radius: var(--theme-radius);
+    border: 1px solid var(--theme-border);
+    background-color: var(--theme-bg);
+  }
+
+  .theme-card__swatch {
+    width: 14px;
+    height: 14px;
+    border-radius: 2px;
+    border: 1px solid var(--theme-border);
+  }
+
+  .theme-card__meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    min-width: 0;
+  }
+
+  .theme-card__name {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--theme-text);
+  }
+
+  .theme-card__tagline {
+    font-size: 0.76rem;
+    color: var(--theme-text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .theme-card__badge {
+    font-size: 0.66rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.5rem;
+    border-radius: var(--theme-radius-pill);
+    background-color: var(--theme-primary);
+    color: var(--theme-primary-text);
+    opacity: 0;
+    transition: opacity var(--theme-transition);
+  }
+
+  .theme-card.is-active .theme-card__badge {
+    opacity: 1;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:atelier.theme_switcher_name",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:atelier.eyebrow",
+      "default": "Experience"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:atelier.heading",
+      "default": "Theme Switcher"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "t:atelier.subheading",
+      "default": "Preview the entire store across four distinct visual systems — colors, typography, surfaces, and geometry update instantly."
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:atelier.theme_switcher_name"
+    }
+  ]
+}
+{% endschema %}

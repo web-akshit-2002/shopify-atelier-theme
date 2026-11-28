@@ -1,0 +1,1090 @@
+{% comment %}
+  Section contract: Department Showcase.
+  Powers both the Main (Women) flagship section and the Secondary (Men)
+  editorial section. Renders live Shopify collection products when a collection
+  is selected, or curated editorial blocks with quick-view dialog when no
+  collection is assigned yet.
+  @example
+  Add two instances in templates/index.json: Women (flagship) first, Men (editorial) second.
+{% endcomment %}
+
+{% liquid
+  assign anchor_id = section.settings.anchor_id | handleize
+  if anchor_id == blank
+    assign anchor_id = 'department-' | append: section.id
+  endif
+
+  assign is_flagship = false
+  if section.settings.layout_variant == 'flagship'
+    assign is_flagship = true
+  endif
+
+  assign has_bg = false
+  if section.settings.background_color != blank and section.settings.background_color.alpha != 0
+    assign has_bg = true
+    render 'contrast-override', background_color: section.settings.background_color, section_id: section.id
+  endif
+
+  assign use_collection = false
+  if section.settings.collection != blank and section.settings.collection.products_count > 0
+    assign use_collection = true
+  endif
+
+  # Build unique category list for filter pills
+  assign categories_csv = ''
+  if use_collection
+    for product in section.settings.collection.products limit: section.settings.max_products
+      if product.type != blank
+        assign token = '||' | append: product.type | append: '||'
+        unless categories_csv contains token
+          assign categories_csv = categories_csv | append: token
+        endunless
+      endif
+    endfor
+  else
+    for block in section.blocks
+      if block.type == 'item' and block.settings.category != blank
+        assign token = '||' | append: block.settings.category | append: '||'
+        unless categories_csv contains token
+          assign categories_csv = categories_csv | append: token
+        endunless
+      endif
+    endfor
+  endif
+  assign category_list = categories_csv | remove_first: '||' | split: '||||'
+%}
+
+<script type="module">
+  import '@theme/department-showcase';
+</script>
+
+<section
+  id="{{ anchor_id }}"
+  class="dept-section{% if is_flagship %} dept-section--flagship{% else %} dept-section--editorial{% endif %}{% if has_bg %} color-custom-{{ section.id }}{% endif %}"
+  aria-labelledby="dept-heading-{{ section.id }}"
+>
+  <department-showcase class="dept-showcase">
+    <header class="dept-header">
+      <div class="dept-header__text">
+        {% if section.settings.eyebrow != blank %}
+          <p class="dept-header__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+        {% endif %}
+        <h2 id="dept-heading-{{ section.id }}" class="dept-header__title">
+          {{ section.settings.heading | escape }}
+        </h2>
+        {% if section.settings.subheading != blank %}
+          <p class="dept-header__subtitle">{{ section.settings.subheading | escape }}</p>
+        {% endif %}
+      </div>
+
+      <div class="dept-header__actions">
+        {% if section.settings.collection != blank %}
+          <a class="dept-header__link" href="{{ section.settings.collection.url }}">
+            {{ 'atelier.shop_collection' | t }}
+          </a>
+        {% elsif section.settings.cta_label != blank and section.settings.cta_link != blank %}
+          <a class="dept-header__link" href="{{ section.settings.cta_link | escape }}">
+            {{ section.settings.cta_label | escape }}
+          </a>
+        {% endif %}
+      </div>
+    </header>
+
+    {% if categories_csv != blank %}
+      <div class="dept-toolbar">
+        <div class="dept-filters" role="group" aria-label="{{ 'atelier.filter_by_category' | t }}">
+          <button
+            type="button"
+            class="dept-filter is-active"
+            ref="filterButton[]"
+            data-category="all"
+            aria-pressed="true"
+            on:click="/filterCategory"
+          >
+            {{ 'atelier.all_items' | t }}
+          </button>
+          {% for cat in category_list %}
+            {% assign clean_cat = cat | remove: '||' | strip %}
+            {% if clean_cat != blank %}
+              <button
+                type="button"
+                class="dept-filter"
+                ref="filterButton[]"
+                data-category="{{ clean_cat | handleize }}"
+                aria-pressed="false"
+                on:click="/filterCategory"
+              >
+                {{ clean_cat | escape }}
+              </button>
+            {% endif %}
+          {% endfor %}
+        </div>
+
+        <p
+          class="dept-status"
+          ref="filterStatus"
+          aria-live="polite"
+          data-count-template="{{ 'atelier.items_count' | t | escape }}"
+        >
+          {% if use_collection %}
+            {{ 'atelier.items_count' | t: count: section.settings.collection.products_count }}
+          {% else %}
+            {{ 'atelier.items_count' | t: count: section.blocks.size }}
+          {% endif %}
+        </p>
+      </div>
+    {% endif %}
+
+    <div class="dept-grid">
+      {% if use_collection %}
+        {% for product in section.settings.collection.products limit: section.settings.max_products %}
+          {% liquid
+            assign prod_cat = product.type | default: 'Featured'
+            assign secondary_media = product.media[1]
+          %}
+          <article
+            class="dept-card"
+            ref="productCard[]"
+            data-category="{{ prod_cat | handleize }}"
+          >
+            <a class="dept-card__media-link" href="{{ product.url }}">
+              <div class="dept-card__media">
+                {% if product.featured_media != blank %}
+                  {{
+                    product.featured_media
+                    | image_url: width: 900
+                    | image_tag:
+                      class: 'dept-card__img dept-card__img--primary',
+                      widths: '360, 540, 720, 900',
+                      sizes: '(min-width: 1024px) 24vw, (min-width: 640px) 46vw, 92vw',
+                      loading: 'lazy',
+                      alt: product.featured_media.alt | default: product.title
+                  }}
+                {% endif %}
+                {% if secondary_media != blank %}
+                  {{
+                    secondary_media
+                    | image_url: width: 900
+                    | image_tag:
+                      class: 'dept-card__img dept-card__img--hover',
+                      widths: '360, 540, 720, 900',
+                      sizes: '(min-width: 1024px) 24vw, (min-width: 640px) 46vw, 92vw',
+                      loading: 'lazy',
+                      alt: secondary_media.alt | default: product.title
+                  }}
+                {% endif %}
+
+                {% if product.available == false %}
+                  <span class="dept-card__badge">{{ 'products.product.sold_out' | t }}</span>
+                {% elsif product.compare_at_price > product.price %}
+                  <span class="dept-card__badge dept-card__badge--accent">Sale</span>
+                {% endif %}
+              </div>
+            </a>
+
+            <div class="dept-card__info">
+              <div class="dept-card__meta">
+                <span class="dept-card__category">{{ prod_cat | escape }}</span>
+              </div>
+              <h3 class="dept-card__title">
+                <a href="{{ product.url }}">{{ product.title | escape }}</a>
+              </h3>
+              <div class="dept-card__price-row">
+                <span class="dept-card__price">{{ product.price | money }}</span>
+                {% if product.compare_at_price > product.price %}
+                  <s class="dept-card__compare">{{ product.compare_at_price | money }}</s>
+                {% endif %}
+              </div>
+            </div>
+          </article>
+        {% endfor %}
+      {% else %}
+        {% for block in section.blocks %}
+          {% if block.type == 'item' %}
+            {% liquid
+              assign item_cat = block.settings.category | default: 'Editorial'
+              assign img_src = ''
+              if block.settings.image != blank
+                assign img_src = block.settings.image | image_url: width: 900
+              elsif block.settings.image_url != blank
+                assign img_src = block.settings.image_url
+              endif
+            %}
+            <article
+              class="dept-card"
+              ref="productCard[]"
+              data-category="{{ item_cat | handleize }}"
+              {{ block.shopify_attributes }}
+            >
+              <div class="dept-card__media">
+                {% if block.settings.image != blank %}
+                  {{
+                    block.settings.image
+                    | image_url: width: 900
+                    | image_tag:
+                      class: 'dept-card__img dept-card__img--primary',
+                      widths: '360, 540, 720, 900',
+                      sizes: '(min-width: 1024px) 24vw, (min-width: 640px) 46vw, 92vw',
+                      loading: 'lazy',
+                      alt: block.settings.title
+                  }}
+                {% elsif block.settings.image_url != blank %}
+                  <img
+                    class="dept-card__img dept-card__img--primary"
+                    src="{{ block.settings.image_url | escape }}"
+                    alt="{{ block.settings.title | escape }}"
+                    width="720"
+                    height="900"
+                    loading="lazy"
+                  >
+                {% endif %}
+
+                {% if block.settings.hover_image_url != blank %}
+                  <img
+                    class="dept-card__img dept-card__img--hover"
+                    src="{{ block.settings.hover_image_url | escape }}"
+                    alt=""
+                    aria-hidden="true"
+                    width="720"
+                    height="900"
+                    loading="lazy"
+                  >
+                {% endif %}
+
+                {% if block.settings.badge != blank %}
+                  <span class="dept-card__badge">{{ block.settings.badge | escape }}</span>
+                {% endif %}
+
+                <button
+                  type="button"
+                  class="dept-card__quick-view"
+                  aria-label="{{ 'atelier.quick_view' | t }}: {{ block.settings.title | escape }}"
+                  data-title="{{ block.settings.title | escape }}"
+                  data-category="{{ item_cat | escape }}"
+                  data-price="{{ block.settings.price | escape }}"
+                  data-compare-price="{{ block.settings.compare_price | escape }}"
+                  data-material="{{ block.settings.material | escape }}"
+                  data-description="{{ block.settings.description | escape }}"
+                  data-image="{{ img_src | escape }}"
+                  data-image-alt="{{ block.settings.title | escape }}"
+                  data-url="{{ block.settings.url | escape }}"
+                  on:click="/openQuickView"
+                >
+                  {{ 'atelier.quick_view' | t }}
+                </button>
+              </div>
+
+              <div class="dept-card__info">
+                <div class="dept-card__meta">
+                  <span class="dept-card__category">{{ item_cat | escape }}</span>
+                  {% if block.settings.material != blank %}
+                    <span class="dept-card__material">{{ block.settings.material | escape }}</span>
+                  {% endif %}
+                </div>
+                <h3 class="dept-card__title">
+                  {% if block.settings.url != blank %}
+                    <a href="{{ block.settings.url | escape }}">{{ block.settings.title | escape }}</a>
+                  {% else %}
+                    <button
+                      type="button"
+                      class="dept-card__title-btn"
+                      data-title="{{ block.settings.title | escape }}"
+                      data-category="{{ item_cat | escape }}"
+                      data-price="{{ block.settings.price | escape }}"
+                      data-compare-price="{{ block.settings.compare_price | escape }}"
+                      data-material="{{ block.settings.material | escape }}"
+                      data-description="{{ block.settings.description | escape }}"
+                      data-image="{{ img_src | escape }}"
+                      data-image-alt="{{ block.settings.title | escape }}"
+                      data-url="{{ block.settings.url | escape }}"
+                      on:click="/openQuickView"
+                    >
+                      {{ block.settings.title | escape }}
+                    </button>
+                  {% endif %}
+                </h3>
+                <div class="dept-card__price-row">
+                  <span class="dept-card__price">{{ block.settings.price | escape }}</span>
+                  {% if block.settings.compare_price != blank %}
+                    <s class="dept-card__compare">{{ block.settings.compare_price | escape }}</s>
+                  {% endif %}
+                </div>
+              </div>
+            </article>
+          {% endif %}
+        {% endfor %}
+      {% endif %}
+    </div>
+
+    {% if section.settings.spotlight_heading != blank %}
+      <div class="dept-spotlight">
+        <div class="dept-spotlight__media">
+          {% if section.settings.spotlight_image != blank %}
+            {{
+              section.settings.spotlight_image
+              | image_url: width: 1200
+              | image_tag:
+                widths: '500, 800, 1200',
+                sizes: '(min-width: 900px) 45vw, 100vw',
+                loading: 'lazy',
+                alt: section.settings.spotlight_heading
+            }}
+          {% elsif section.settings.spotlight_image_url != blank %}
+            <img
+              src="{{ section.settings.spotlight_image_url | escape }}"
+              alt="{{ section.settings.spotlight_heading | escape }}"
+              width="1200"
+              height="800"
+              loading="lazy"
+            >
+          {% endif %}
+        </div>
+        <div class="dept-spotlight__body">
+          {% if section.settings.spotlight_eyebrow != blank %}
+            <p class="dept-spotlight__eyebrow">{{ section.settings.spotlight_eyebrow | escape }}</p>
+          {% endif %}
+          <h3 class="dept-spotlight__heading">{{ section.settings.spotlight_heading | escape }}</h3>
+          {% if section.settings.spotlight_text != blank %}
+            <p class="dept-spotlight__text">{{ section.settings.spotlight_text | escape }}</p>
+          {% endif %}
+          {% if section.settings.spotlight_cta_label != blank %}
+            <a
+              class="dept-spotlight__cta"
+              href="{{ section.settings.spotlight_cta_link | default: '#' | escape }}"
+            >
+              {{ section.settings.spotlight_cta_label | escape }}
+            </a>
+          {% endif %}
+        </div>
+      </div>
+    {% endif %}
+
+    <dialog class="dept-dialog" ref="quickViewDialog" aria-modal="true" aria-labelledby="qv-title-{{ section.id }}">
+      <div class="dept-dialog__panel">
+        <button
+          type="button"
+          class="dept-dialog__close"
+          aria-label="{{ 'atelier.close_modal' | t }}"
+          on:click="/closeQuickView"
+        >
+          ✕
+        </button>
+        <div class="dept-dialog__grid">
+          <div class="dept-dialog__media">
+            <img ref="qvImage" src="" alt="" width="720" height="900">
+          </div>
+          <div class="dept-dialog__content">
+            <p class="dept-dialog__category" ref="qvCategory"></p>
+            <h3 id="qv-title-{{ section.id }}" class="dept-dialog__title" ref="qvTitle"></h3>
+            <div class="dept-dialog__price-row">
+              <span class="dept-dialog__price" ref="qvPrice"></span>
+              <s class="dept-dialog__compare" ref="qvComparePrice"></s>
+            </div>
+            <p class="dept-dialog__material" ref="qvMaterial"></p>
+            <p class="dept-dialog__description" ref="qvDescription"></p>
+            <a class="dept-dialog__link" ref="qvLink" href="#">
+              {{ 'atelier.view_product' | t }}
+            </a>
+          </div>
+        </div>
+      </div>
+    </dialog>
+  </department-showcase>
+</section>
+
+{% stylesheet %}
+  .dept-section {
+    background-color: var(--theme-bg);
+    color: var(--theme-text);
+    padding-block: var(--theme-space-section);
+    padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+    transition:
+      background-color var(--theme-transition),
+      color var(--theme-transition);
+  }
+
+  .dept-section--flagship {
+    border-block-end: var(--theme-border-width) solid var(--theme-border);
+  }
+
+  .dept-section--editorial {
+    background-color: var(--theme-surface-alt);
+    backdrop-filter: var(--theme-backdrop);
+    -webkit-backdrop-filter: var(--theme-backdrop);
+    border-block-end: var(--theme-border-width) solid var(--theme-border);
+  }
+
+  .dept-showcase {
+    display: block;
+    max-width: 1440px;
+    margin-inline: auto;
+  }
+
+  .dept-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1.5rem;
+    margin-block-end: 2rem;
+  }
+
+  .dept-header__eyebrow {
+    font-size: 0.75rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--theme-accent);
+    margin-block: 0 0.6rem;
+  }
+
+  .dept-header__title {
+    font-family: var(--theme-font-display);
+    font-size: clamp(2rem, 3.8vw, 3.25rem);
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    line-height: 1.05;
+    margin: 0;
+    color: var(--theme-text);
+  }
+
+  .dept-header__subtitle {
+    margin-block: 0.75rem 0;
+    max-width: 52ch;
+    line-height: 1.6;
+    color: var(--theme-text-muted);
+  }
+
+  .dept-header__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--theme-text);
+    text-decoration: none;
+    padding-block: 0.65rem;
+    border-block-end: var(--theme-border-width) solid var(--theme-accent);
+    transition: opacity var(--theme-transition), color var(--theme-transition);
+  }
+
+  .dept-header__link:hover {
+    color: var(--theme-accent);
+  }
+
+  .dept-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-block-end: 2rem;
+    padding-block-end: 1rem;
+    border-block-end: var(--theme-border-width) solid var(--theme-border);
+  }
+
+  .dept-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .dept-filter {
+    appearance: none;
+    background: var(--theme-surface);
+    color: var(--theme-text-muted);
+    border: var(--theme-border-width) solid var(--theme-border);
+    border-radius: var(--theme-radius-pill);
+    padding: 0.45rem 1.05rem;
+    font-family: var(--theme-font-body);
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition:
+      background-color var(--theme-transition),
+      color var(--theme-transition),
+      border-color var(--theme-transition),
+      border-radius var(--theme-transition);
+  }
+
+  .dept-filter:hover {
+    border-color: var(--theme-accent);
+    color: var(--theme-text);
+  }
+
+  .dept-filter.is-active {
+    background-color: var(--theme-primary);
+    color: var(--theme-primary-text);
+    border-color: var(--theme-primary);
+  }
+
+  .dept-status {
+    margin: 0;
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--theme-text-muted);
+  }
+
+  .dept-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--theme-space-card);
+  }
+
+  .dept-card {
+    background-color: var(--theme-surface);
+    border: var(--theme-border-width) solid var(--theme-border);
+    border-radius: var(--theme-radius);
+    box-shadow: var(--theme-shadow);
+    backdrop-filter: var(--theme-backdrop);
+    -webkit-backdrop-filter: var(--theme-backdrop);
+    padding: 0.75rem;
+    transition:
+      transform var(--theme-transition),
+      box-shadow var(--theme-transition),
+      border-color var(--theme-transition),
+      border-radius var(--theme-transition),
+      background-color var(--theme-transition);
+  }
+
+  .dept-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--theme-shadow-hover);
+    border-color: var(--theme-accent);
+  }
+
+  .dept-card[hidden] {
+    display: none;
+  }
+
+  .dept-card__media {
+    position: relative;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    border-radius: calc(var(--theme-radius) * 0.75);
+    background-color: var(--theme-surface-alt);
+  }
+
+  .dept-card__img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+  }
+
+  .dept-card__img--hover {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+  }
+
+  .dept-card:hover .dept-card__img--primary {
+    transform: scale(1.03);
+  }
+
+  .dept-card:hover .dept-card__img--hover {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+
+  .dept-card__badge {
+    position: absolute;
+    inset-block-start: 0.75rem;
+    inset-inline-start: 0.75rem;
+    padding: 0.28rem 0.6rem;
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    background-color: var(--theme-primary);
+    color: var(--theme-primary-text);
+    border-radius: var(--theme-radius);
+  }
+
+  .dept-card__quick-view {
+    position: absolute;
+    inset-inline: 0.75rem;
+    inset-block-end: 0.75rem;
+    padding: 0.6rem 0.9rem;
+    font-family: var(--theme-font-body);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    background-color: var(--theme-primary);
+    color: var(--theme-primary-text);
+    border: var(--theme-border-width) solid var(--theme-border);
+    border-radius: var(--theme-radius);
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity var(--theme-transition), transform var(--theme-transition);
+  }
+
+  .dept-card:hover .dept-card__quick-view,
+  .dept-card:focus-within .dept-card__quick-view {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .dept-card__info {
+    padding-block: 0.85rem 0.25rem;
+  }
+
+  .dept-card__meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--theme-text-muted);
+    margin-block-end: 0.35rem;
+  }
+
+  .dept-card__material {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .dept-card__title {
+    margin: 0 0 0.35rem;
+    font-family: var(--theme-font-display);
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.35;
+    color: var(--theme-text);
+  }
+
+  .dept-card__title a,
+  .dept-card__title-btn {
+    color: inherit;
+    text-decoration: none;
+    background: none;
+    border: none;
+    padding: 0;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+  }
+
+  .dept-card__title a:hover,
+  .dept-card__title-btn:hover {
+    color: var(--theme-accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .dept-card__price-row {
+    display: flex;
+    align-items: baseline;
+    gap: 0.55rem;
+    font-size: 0.92rem;
+  }
+
+  .dept-card__price {
+    font-weight: 600;
+    color: var(--theme-text);
+  }
+
+  .dept-card__compare {
+    color: var(--theme-text-muted);
+    font-size: 0.85rem;
+  }
+
+  .dept-spotlight {
+    margin-block-start: clamp(2.5rem, 5vw, 4rem);
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: clamp(1.5rem, 4vw, 3.5rem);
+    align-items: center;
+    padding: clamp(1.25rem, 3vw, 2.5rem);
+    border: var(--theme-border-width) solid var(--theme-border);
+    border-radius: var(--theme-radius);
+    background-color: var(--theme-surface);
+    box-shadow: var(--theme-shadow);
+    backdrop-filter: var(--theme-backdrop);
+    -webkit-backdrop-filter: var(--theme-backdrop);
+  }
+
+  .dept-spotlight__media {
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border-radius: var(--theme-radius);
+  }
+
+  .dept-spotlight__media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .dept-spotlight__eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--theme-accent);
+    margin-block: 0 0.6rem;
+  }
+
+  .dept-spotlight__heading {
+    font-family: var(--theme-font-display);
+    font-size: clamp(1.4rem, 2.4vw, 2rem);
+    font-weight: 500;
+    margin-block: 0 0.85rem;
+    color: var(--theme-text);
+  }
+
+  .dept-spotlight__text {
+    line-height: 1.6;
+    color: var(--theme-text-muted);
+    margin-block: 0 1.5rem;
+    max-width: 46ch;
+  }
+
+  .dept-spotlight__cta {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.75rem 1.4rem;
+    font-size: 0.76rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    background-color: var(--theme-primary);
+    color: var(--theme-primary-text);
+    border: var(--theme-border-width) solid var(--theme-border);
+    text-decoration: none;
+    border-radius: var(--theme-radius);
+    box-shadow: var(--theme-shadow);
+  }
+
+  .dept-dialog {
+    padding: 0;
+    border: var(--theme-border-width) solid var(--theme-border);
+    border-radius: var(--theme-radius);
+    max-width: min(860px, 92vw);
+    width: 100%;
+    background-color: var(--theme-surface);
+    color: var(--theme-text);
+    box-shadow: var(--theme-shadow-hover);
+    backdrop-filter: var(--theme-backdrop);
+    -webkit-backdrop-filter: var(--theme-backdrop);
+  }
+
+  .dept-dialog::backdrop {
+    background-color: rgba(12, 12, 11, 0.62);
+    backdrop-filter: blur(4px);
+  }
+
+  .dept-dialog__panel {
+    position: relative;
+    padding: clamp(1.25rem, 3vw, 2.25rem);
+  }
+
+  .dept-dialog__close {
+    position: absolute;
+    inset-block-start: 1rem;
+    inset-inline-end: 1rem;
+    width: 36px;
+    height: 36px;
+    border-radius: var(--theme-radius-pill);
+    border: var(--theme-border-width) solid var(--theme-border);
+    background: var(--theme-surface-alt);
+    color: var(--theme-text);
+    cursor: pointer;
+  }
+
+  .dept-dialog__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    align-items: center;
+  }
+
+  .dept-dialog__media {
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    border-radius: var(--theme-radius);
+    background-color: var(--theme-surface-alt);
+  }
+
+  .dept-dialog__media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .dept-dialog__category {
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--theme-accent);
+    margin-block: 0 0.5rem;
+  }
+
+  .dept-dialog__title {
+    font-family: var(--theme-font-display);
+    font-size: 1.5rem;
+    font-weight: 500;
+    margin-block: 0 0.75rem;
+    color: var(--theme-text);
+  }
+
+  .dept-dialog__price-row {
+    display: flex;
+    gap: 0.65rem;
+    align-items: baseline;
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-block-end: 1rem;
+  }
+
+  .dept-dialog__material {
+    font-size: 0.85rem;
+    letter-spacing: 0.04em;
+    color: var(--theme-text-muted);
+    padding-block: 0.65rem;
+    border-block: var(--theme-border-width) solid var(--theme-border);
+    margin-block: 0 1rem;
+  }
+
+  .dept-dialog__description {
+    line-height: 1.6;
+    color: var(--theme-text-muted);
+    margin-block: 0 1.5rem;
+  }
+
+  .dept-dialog__link {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.8rem 1.5rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    background-color: var(--theme-primary);
+    color: var(--theme-primary-text);
+    text-decoration: none;
+    border-radius: var(--theme-radius);
+  }
+
+  @media (max-width: 1024px) {
+    .dept-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 720px) {
+    .dept-spotlight,
+    .dept-dialog__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .dept-card__quick-view {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .dept-card__img,
+    .dept-card__quick-view,
+    .dept-filter,
+    .dept-card {
+      transition: none;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:atelier.department_name",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "anchor_id",
+      "label": "t:atelier.anchor_id",
+      "default": "women-section"
+    },
+    {
+      "type": "select",
+      "id": "layout_variant",
+      "label": "t:atelier.layout_variant",
+      "options": [
+        {
+          "value": "flagship",
+          "label": "t:atelier.layout_flagship"
+        },
+        {
+          "value": "editorial",
+          "label": "t:atelier.layout_editorial"
+        }
+      ],
+      "default": "flagship"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:atelier.eyebrow",
+      "default": "01 / Flagship Department"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:atelier.heading",
+      "default": "Women"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "t:atelier.subheading",
+      "default": "Draped silk, architectural tailoring, and effortless silhouettes designed to move from day to evening."
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "t:atelier.collection"
+    },
+    {
+      "type": "range",
+      "id": "max_products",
+      "label": "t:atelier.max_products",
+      "min": 4,
+      "max": 12,
+      "step": 4,
+      "default": 8
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "t:atelier.primary_cta_label",
+      "default": "Explore Women's Edit"
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "t:atelier.primary_cta_link"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "t:atelier.background_color"
+    },
+    {
+      "type": "text",
+      "id": "spotlight_eyebrow",
+      "label": "t:atelier.spotlight_eyebrow"
+    },
+    {
+      "type": "text",
+      "id": "spotlight_heading",
+      "label": "t:atelier.spotlight_heading"
+    },
+    {
+      "type": "textarea",
+      "id": "spotlight_text",
+      "label": "t:atelier.spotlight_text"
+    },
+    {
+      "type": "text",
+      "id": "spotlight_cta_label",
+      "label": "t:atelier.spotlight_cta_label"
+    },
+    {
+      "type": "url",
+      "id": "spotlight_cta_link",
+      "label": "t:atelier.spotlight_cta_link"
+    },
+    {
+      "type": "image_picker",
+      "id": "spotlight_image",
+      "label": "t:atelier.spotlight_image"
+    },
+    {
+      "type": "url",
+      "id": "spotlight_image_url",
+      "label": "t:atelier.spotlight_image_url"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "t:atelier.block_item_name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "t:atelier.item_title"
+        },
+        {
+          "type": "text",
+          "id": "category",
+          "label": "t:atelier.item_category",
+          "default": "Dresses"
+        },
+        {
+          "type": "text",
+          "id": "badge",
+          "label": "t:atelier.item_badge"
+        },
+        {
+          "type": "text",
+          "id": "price",
+          "label": "t:atelier.item_price"
+        },
+        {
+          "type": "text",
+          "id": "compare_price",
+          "label": "t:atelier.item_compare_price"
+        },
+        {
+          "type": "text",
+          "id": "material",
+          "label": "t:atelier.item_material"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "t:atelier.item_description"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:atelier.item_image"
+        },
+        {
+          "type": "url",
+          "id": "image_url",
+          "label": "t:atelier.item_image_url"
+        },
+        {
+          "type": "url",
+          "id": "hover_image_url",
+          "label": "t:atelier.item_hover_image_url"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "t:atelier.item_url"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presets": [
+    {
+      "name": "t:atelier.department_name"
+    }
+  ]
+}
+{% endschema %}

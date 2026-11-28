@@ -1,0 +1,126 @@
+/* ==========================================================================
+   Global Multi-Theme Design Tokens
+   Applied via [data-theme="..."] on <html>.
+   ========================================================================== */
+
+:root,
+html[data-theme='atelier-light'] {
+  --theme-bg: #faf9f6;
+  --theme-bg-image: none;
+  --theme-surface: #ffffff;
+  --theme-surface-alt: #f2efe9;
+  --theme-text: #141413;
+  --theme-text-muted: #5c5a55;
+  --theme-primary: #141413;
+  --theme-primary-text: #faf9f6;
+  --theme-secondary: #ebe7df;
+  --theme-secondary-text: #141413;
+  --theme-accent: #8b6f47;
+  --theme-border: rgba(20, 20, 19, 0.12);
+  --theme-border-width: 1px;
+  --theme-radius: 3px;
+  --theme-radius-pill: 999px;
+  --theme-shadow: 0 10px 30px rgba(20, 20, 19, 0.06);
+  --theme-shadow-hover: 0 18px 42px rgba(20, 20, 19, 0.11);
+  --theme-backdrop: none;
+  --theme-font-display: 'Georgia', 'Times New Roman', serif;
+  --theme-font-body: var(--font-body--family, 'Inter', system-ui, sans-serif);
+  --theme-space-section: clamp(3rem, 6vw, 5.5rem);
+  --theme-space-card: clamp(1rem, 2vw, 1.75rem);
+  --theme-transition: 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html[data-theme='atelier-dark'] {
+  --theme-bg: #0e0e0d;
+  --theme-bg-image: none;
+  --theme-surface: #181816;
+  --theme-surface-alt: #22221f;
+  --theme-text: #f4f2ec;
+  --theme-text-muted: #a5a198;
+  --theme-primary: #f4f2ec;
+  --theme-primary-text: #0e0e0d;
+  --theme-secondary: #262622;
+  --theme-secondary-text: #f4f2ec;
+  --theme-accent: #d4af37;
+  --theme-border: rgba(244, 242, 236, 0.14);
+  --theme-border-width: 1px;
+  --theme-radius: 3px;
+  --theme-radius-pill: 999px;
+  --theme-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+  --theme-shadow-hover: 0 22px 50px rgba(0, 0, 0, 0.65);
+  --theme-backdrop: none;
+  --theme-font-display: 'Georgia', 'Times New Roman', serif;
+  --theme-font-body: var(--font-body--family, 'Inter', system-ui, sans-serif);
+  --theme-space-section: clamp(3rem, 6vw, 5.5rem);
+  --theme-space-card: clamp(1rem, 2vw, 1.75rem);
+}
+
+html[data-theme='glassmorphism'] {
+  --theme-bg: #171326;
+  --theme-bg-image:
+    radial-gradient(circle at 15% 20%, rgba(167, 139, 250, 0.24), transparent 45%),
+    radial-gradient(circle at 85% 75%, rgba(56, 189, 248, 0.2), transparent 50%),
+    linear-gradient(135deg, #151124 0%, #241b3d 50%, #111c2b 100%);
+  --theme-surface: rgba(255, 255, 255, 0.08);
+  --theme-surface-alt: rgba(255, 255, 255, 0.13);
+  --theme-text: #f8fafc;
+  --theme-text-muted: #cbd5e1;
+  --theme-primary: #a78bfa;
+  --theme-primary-text: #0f0b1a;
+  --theme-secondary: rgba(255, 255, 255, 0.14);
+  --theme-secondary-text: #f8fafc;
+  --theme-accent: #38bdf8;
+  --theme-border: rgba(255, 255, 255, 0.22);
+  --theme-border-width: 1px;
+  --theme-radius: 18px;
+  --theme-radius-pill: 999px;
+  --theme-shadow: 0 12px 40px rgba(8, 6, 20, 0.42);
+  --theme-shadow-hover: 0 20px 54px rgba(167, 139, 250, 0.25);
+  --theme-backdrop: blur(18px) saturate(160%);
+  --theme-font-display: var(--font-heading--family, 'Inter', system-ui, sans-serif);
+  --theme-font-body: var(--font-body--family, 'Inter', system-ui, sans-serif);
+  --theme-space-section: clamp(3.25rem, 6.5vw, 5.75rem);
+  --theme-space-card: clamp(1.15rem, 2.2vw, 1.9rem);
+}
+
+html[data-theme='neo-brutalist'] {
+  --theme-bg: #f4f4f0;
+  --theme-bg-image: none;
+  --theme-surface: #ffffff;
+  --theme-surface-alt: #e5e5df;
+  --theme-text: #000000;
+  --theme-text-muted: #2e2e2c;
+  --theme-primary: #000000;
+  --theme-primary-text: #ffffff;
+  --theme-secondary: #ff3e00;
+  --theme-secondary-text: #ffffff;
+  --theme-accent: #ff3e00;
+  --theme-border: #000000;
+  --theme-border-width: 2px;
+  --theme-radius: 0px;
+  --theme-radius-pill: 0px;
+  --theme-shadow: 5px 5px 0px #000000;
+  --theme-shadow-hover: 8px 8px 0px #ff3e00;
+  --theme-backdrop: none;
+  --theme-font-display: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  --theme-font-body: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  --theme-space-section: clamp(2.75rem, 5.5vw, 5rem);
+  --theme-space-card: clamp(1rem, 2vw, 1.5rem);
+}
+
+body {
+  background-color: var(--theme-bg);
+  background-image: var(--theme-bg-image);
+  background-attachment: fixed;
+  color: var(--theme-text);
+  font-family: var(--theme-font-body);
+  transition:
+    background-color var(--theme-transition),
+    color var(--theme-transition);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --theme-transition: 0ms;
+  }
+}

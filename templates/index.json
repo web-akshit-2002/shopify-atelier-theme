@@ -1,0 +1,377 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "atelier_hero": {
+      "type": "atelier-hero",
+      "settings": {
+        "season_tag": "New Season · Autumn / Winter",
+        "eyebrow": "01 / Flagship Women's Edit",
+        "heading": "Quiet luxury, tailored for her.",
+        "subheading": "Fluid silhouettes, natural silk and structured wool crafted for modern wardrobes — led by our flagship Women's collection, alongside architectural Menswear.",
+        "primary_cta_label": "Shop Women",
+        "primary_cta_link": "#women-section",
+        "secondary_cta_label": "Explore Men",
+        "secondary_cta_link": "#men-section",
+        "hero_image_url": "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?fit=crop&w=1400&q=85&fm=jpg",
+        "hero_image_alt": "Woman in tailored neutral coat — flagship Women's collection",
+        "secondary_image_url": "https://images.unsplash.com/photo-1507679799987-c73779587ccf?fit=crop&w=1000&q=85&fm=jpg"
+      }
+    },
+    "theme_switcher": {
+      "type": "theme-switcher",
+      "settings": {
+        "eyebrow": "Experience",
+        "heading": "Theme Switcher",
+        "subheading": "Preview the entire store across four distinct visual systems — colors, typography, surfaces, and geometry update instantly."
+      }
+    },
+    "women_section": {
+      "type": "department-showcase",
+      "settings": {
+        "anchor_id": "women-section",
+        "layout_variant": "flagship",
+        "eyebrow": "01 / Flagship Department — Main",
+        "heading": "Women",
+        "subheading": "Our primary collection: draped mulberry silk, sculpted wool outerwear, and refined everyday tailoring.",
+        "max_products": 8,
+        "cta_label": "View All Women",
+        "cta_link": "/collections/women",
+        "spotlight_eyebrow": "Atelier Capsule · Women",
+        "spotlight_heading": "The Silk & Cashmere Evening Edit",
+        "spotlight_text": "Cut on the bias for fluid movement and paired with double-faced cashmere coats. Crafted in small batches for lasting drape.",
+        "spotlight_cta_label": "Explore Capsule",
+        "spotlight_cta_link": "/collections/women",
+        "spotlight_image_url": "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?fit=crop&w=1200&q=85&fm=jpg"
+      },
+      "blocks": {
+        "w_item_1": {
+          "type": "item",
+          "settings": {
+            "title": "Aurelia Double-Breasted Wool Coat",
+            "category": "Outerwear",
+            "badge": "Signature",
+            "price": "₹18,900",
+            "compare_price": "",
+            "material": "100% Virgin Wool",
+            "description": "Tailored with a relaxed shoulder, horn buttons, and full cupro lining for effortless layering over knitwear or evening silk.",
+            "image_url": "https://images.unsplash.com/photo-1548624313-0396c75e4b1a?fit=crop&w=900&q=85&fm=jpg",
+            "url": "/collections/women"
+          }
+        },
+        "w_item_2": {
+          "type": "item",
+          "settings": {
+            "title": "Sienna Bias-Cut Mulberry Silk Dress",
+            "category": "Dresses",
+            "badge": "New",
+            "price": "₹12,490",
+            "compare_price": "₹14,900",
+            "material": "19-Momme Silk",
+            "description": "A luminous fluid midi dress cut on the bias to skim the silhouette with a subtle cowl neckline.",
+            "image_url": "https://images.unsplash.com/photo-1595777457583-95e059d581b8?fit=crop&w=900&q=85&fm=jpg",
+            "url": "/collections/women"
+          }
+        },
+        "w_item_3": {
+          "type": "item",
+          "settings": {
+            "title": "Clara Structured Linen Blazer",
+            "category": "Tailoring",
+            "badge": "",
+            "price": "₹11,200",
+            "compare_price": "",
+            "material": "Belgian Linen Blend",
+            "description": "Single-breasted architectural blazer with sharp lapels and welt pockets, designed to pair with wide-leg trousers.",
+            "image_url": "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?fit=crop&w=900&q=85&fm=jpg",
+            "url": "/collections/women"
+          }
+        },
+        "w_item_4": {
+          "type": "item",
+          "settings": {
+            "title": "Elena Pleated Wide-Leg Trouser",
+            "category": "Tailoring",
+            "badge": "Bestseller",
+            "price": "₹7,890",
+            "compare_price": "",
+            "material": "Italian Wool Crepe",
+            "description": "High-waisted tailored trousers with crisp front pleats and an elongated drape.",
+            "image_url": "https://images.unsplash.com/photo-1509631179647-0177331693ae?fit=crop&w=900&q=85&fm=jpg",
+            "url": "/collections/women"
+          }
+        },
+        "w_item_5": {
+          "type": "item",
+          "settings": {
+            "title": "Mira Cashmere Wrap Trench",
+            "category": "Outerwear",
+            "badge": "Limited",
+            "price": "₹21,500",
+            "compare_price": "",
+            "material": "Cashmere & Merino",
+            "description": "Unlined double-faced wrap coat with a self-tie waist belt and storm lapel.",
+            "image_url": "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?fit=crop&w=900&q=85&fm=jpg",
+            "url": "/collections/women"
+          }
+        },
+        "w_item_6": {
+          "type": "item",
+          "settings": {
+            "title": "Nadia Draped Satin Midi Dress",
+            "category": "Dresses",
+            "badge": "",
+            "price": "₹10,900",
+            "compare_price": "",
+            "material": "Japanese Satin",
+            "description": "Minimalist evening silhouette with asymmetric shoulder pleating and concealed side zip.",
+            "image_url": "https://images.unsplash.com/photo-1566174053879-31528523f8ae?fit=crop&w=900&q=85&fm=jpg",
+            "url": "/collections/women"
+          }
+        },
+        "w_item_7": {
+          "type": "item",
+          "settings": {
+            "title": "Atelier Sculpted Leather Tote",
+            "category": "Accessories",
+            "badge": "New",
+            "price": "₹14,500",
+            "compare_price": "",
+            "material": "Full-Grain Calfskin",
+            "description": "Structured everyday tote with hand-painted edges, suede interior, and detachable crossbody strap.",
+            "image_url": "https://images.unsplash.com/photo-1584917865442-de89df76afd3?fit=crop&w=900&q=85&fm=jpg",
+            "url": "/collections/women"
+          }
+        },
+        "w_item_8": {
+          "type": "item",
+          "settings": {
+            "title": "Verona Silk Foulard & Belt Set",
+            "category": "Accessories",
+            "badge": "",
+            "price": "₹4,990",
+            "compare_price": "",
+            "material": "Twill Silk & Brass",
+            "description": "Hand-rolled silk square paired with a slim Italian leather belt finished in brushed gold hardware.",
+            "image_url": "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?fit=crop&w=900&q=85&fm=jpg",
+            "url": "/collections/women"
+          }
+        }
+      },
+      "block_order": [
+        "w_item_1",
+        "w_item_2",
+        "w_item_3",
+        "w_item_4",
+        "w_item_5",
+        "w_item_6",
+        "w_item_7",
+        "w_item_8"
+      ]
+    },
+    "men_section": {
+      "type": "department-showcase",
+      "settings": {
+        "anchor_id": "men-section",
+        "layout_variant": "editorial",
+        "eyebrow": "02 / Menswear — Secondary",
+        "heading": "Men",
+        "subheading": "Architectural menswear built around structured wool tailoring, fine-gauge merino knitwear, and elevated daily essentials.",
+        "max_products": 8,
+        "cta_label": "View All Men",
+        "cta_link": "/collections/men"
+      },
+      "blocks": {
+        "m_item_1": {
+          "type": "item",
+          "settings": {
+            "title": "Julian Single-Breasted Overcoat",
+            "category": "Outerwear",
+            "badge": "Signature",
+            "price": "₹19,500",
+            "compare_price": "",
+            "material": "Melton Wool",
+            "description": "Clean-lined full-length overcoat with notched lapels and concealed placket.",
+            "image_url": "https://images.unsplash.com/photo-1593030761757-71fae45fa0e7?fit=crop&w=900&q=85&fm=jpg",
+            "url": "/collections/men"
+          }
+        },
+        "m_item_2": {
+          "type": "item",
+          "settings": {
+            "title": "Marcus Unstructured Wool Blazer",
+            "category": "Tailoring",
+            "badge": "New",
+            "price": "₹14,900",
+            "compare_price": "",
+            "material": "Super 120s Wool",
+            "description": "Soft-shoulder tailored jacket crafted for breathable structure from studio to dinner.",
+            "image_url": "https://images.unsplash.com/photo-1507679799987-c73779587ccf?fit=crop&w=900&q=85&fm=jpg",
+            "url": "/collections/men"
+          }
+        },
+        "m_item_3": {
+          "type": "item",
+          "settings": {
+            "title": "Henrik Fine-Gauge Merino Crewneck",
+            "category": "Knitwear",
+            "badge": "",
+            "price": "₹6,490",
+            "compare_price": "",
+            "material": "100% Extra-Fine Merino",
+            "description": "Lightweight 14-gauge knit with ribbed collar and cuffs for effortless layering under tailoring.",
+            "image_url": "https://images.unsplash.com/photo-1617137968427-85924c800a22?fit=crop&w=900&q=85&fm=jpg",
+            "url": "/collections/men"
+          }
+        },
+        "m_item_4": {
+          "type": "item",
+          "settings": {
+            "title": "Oliver Crisp Poplin Dress Shirt",
+            "category": "Essentials",
+            "badge": "Bestseller",
+            "price": "₹5,290",
+            "compare_price": "",
+            "material": "Supima Cotton Poplin",
+            "description": "Mother-of-pearl buttons and a structured spread collar in breathable long-staple cotton.",
+            "image_url": "https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?fit=crop&w=900&q=85&fm=jpg",
+            "url": "/collections/men"
+          }
+        },
+        "m_item_5": {
+          "type": "item",
+          "settings": {
+            "title": "Soren Pleated Flannel Trouser",
+            "category": "Tailoring",
+            "badge": "",
+            "price": "₹8,490",
+            "compare_price": "",
+            "material": "Brushed Wool Flannel",
+            "description": "Relaxed tapered leg with side adjusters and crisp single front pleat.",
+            "image_url": "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?fit=crop&w=900&q=85&fm=jpg",
+            "url": "/collections/men"
+          }
+        },
+        "m_item_6": {
+          "type": "item",
+          "settings": {
+            "title": "Luca Cashmere Turtleneck",
+            "category": "Knitwear",
+            "badge": "Limited",
+            "price": "₹9,890",
+            "compare_price": "₹11,500",
+            "material": "Cashmere & Wool",
+            "description": "Plush rib-knit turtleneck designed for cold-weather tailoring.",
+            "image_url": "https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?fit=crop&w=900&q=85&fm=jpg",
+            "url": "/collections/men"
+          }
+        },
+        "m_item_7": {
+          "type": "item",
+          "settings": {
+            "title": "Theo Technical Field Jacket",
+            "category": "Outerwear",
+            "badge": "",
+            "price": "₹13,900",
+            "compare_price": "",
+            "material": "Water-Repellent Cotton",
+            "description": "Four-pocket utility silhouette with matte snap hardware and breathable cotton lining.",
+            "image_url": "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?fit=crop&w=900&q=85&fm=jpg",
+            "url": "/collections/men"
+          }
+        },
+        "m_item_8": {
+          "type": "item",
+          "settings": {
+            "title": "Milan Heavyweight Supima Tee",
+            "category": "Essentials",
+            "badge": "",
+            "price": "₹2,990",
+            "compare_price": "",
+            "material": "280gsm Organic Cotton",
+            "description": "Boxy architectural fit with a high-density rib collar that holds its shape.",
+            "image_url": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?fit=crop&w=900&q=85&fm=jpg",
+            "url": "/collections/men"
+          }
+        }
+      },
+      "block_order": [
+        "m_item_1",
+        "m_item_2",
+        "m_item_3",
+        "m_item_4",
+        "m_item_5",
+        "m_item_6",
+        "m_item_7",
+        "m_item_8"
+      ]
+    },
+    "atelier_lookbook": {
+      "type": "atelier-lookbook",
+      "settings": {
+        "women_eyebrow": "01 / Main Lookbook",
+        "women_title": "Women's Evening & Silk Atelier",
+        "women_subtitle": "Fluid bias-cut silhouettes and hand-finished tailoring crafted for effortless presence.",
+        "women_cta": "Shop Women's Edit",
+        "women_link": "#women-section",
+        "women_image_url": "https://images.unsplash.com/photo-1469334031218-e382a71b716b?fit=crop&w=1400&q=85&fm=jpg",
+        "men_eyebrow": "02 / Secondary Lookbook",
+        "men_title": "Men's Architectural Tailoring",
+        "men_subtitle": "Structured wool coats, fine-gauge merino knitwear, and sharp modern essentials.",
+        "men_cta": "Shop Men's Edit",
+        "men_link": "#men-section",
+        "men_image_url": "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?fit=crop&w=1000&q=85&fm=jpg"
+      },
+      "blocks": {
+        "pillar_1": {
+          "type": "pillar",
+          "settings": {
+            "title": "Natural & Heritage Fabrics",
+            "text": "Mulberry silk, virgin wool, and organic Supima cotton sourced from certified mills."
+          }
+        },
+        "pillar_2": {
+          "type": "pillar",
+          "settings": {
+            "title": "Complimentary Express Shipping",
+            "text": "Insured, signature-packaged delivery across all orders above ₹4,999."
+          }
+        },
+        "pillar_3": {
+          "type": "pillar",
+          "settings": {
+            "title": "14-Day Effortless Returns",
+            "text": "Easy home pickup and instant store credit or full refund on unworn pieces."
+          }
+        },
+        "pillar_4": {
+          "type": "pillar",
+          "settings": {
+            "title": "Precision Tailored Fit",
+            "text": "Every Women's and Men's silhouette is pattern-graded for clean drape and comfort."
+          }
+        }
+      },
+      "block_order": [
+        "pillar_1",
+        "pillar_2",
+        "pillar_3",
+        "pillar_4"
+      ]
+    }
+  },
+  "order": [
+    "atelier_hero",
+    "theme_switcher",
+    "women_section",
+    "men_section",
+    "atelier_lookbook"
+  ]
+}

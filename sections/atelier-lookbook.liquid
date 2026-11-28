@@ -1,0 +1,411 @@
+{% comment %}
+  Section contract: Dual Department Lookbook.
+  Asymmetric 60/40 lookbook split placing Women as the flagship visual
+  and Men as the secondary editorial lookbook, paired with brand pillar blocks.
+  @example
+  Place after the Women and Men department showcases on templates/index.json.
+{% endcomment %}
+
+{% liquid
+  assign has_bg = false
+  if section.settings.background_color != blank and section.settings.background_color.alpha != 0
+    assign has_bg = true
+    render 'contrast-override', background_color: section.settings.background_color, section_id: section.id
+  endif
+%}
+
+<section
+  class="atelier-lookbook{% if has_bg %} color-custom-{{ section.id }}{% endif %}"
+  aria-label="{{ section.settings.women_title | default: 'Lookbook' | escape }}"
+>
+  <div class="atelier-lookbook__inner">
+    <div class="atelier-lookbook__grid">
+      <article class="atelier-lookbook__card atelier-lookbook__card--main">
+        <div class="atelier-lookbook__media">
+          {% if section.settings.women_image != blank %}
+            {{
+              section.settings.women_image
+              | image_url: width: 1400
+              | image_tag:
+                widths: '600, 900, 1200, 1400',
+                sizes: '(min-width: 900px) 58vw, 100vw',
+                loading: 'lazy',
+                alt: section.settings.women_title
+            }}
+          {% elsif section.settings.women_image_url != blank %}
+            <img
+              src="{{ section.settings.women_image_url | escape }}"
+              alt="{{ section.settings.women_title | escape }}"
+              width="1200"
+              height="900"
+              loading="lazy"
+            >
+          {% endif %}
+          <div class="atelier-lookbook__scrim" aria-hidden="true"></div>
+        </div>
+        <div class="atelier-lookbook__overlay">
+          {% if section.settings.women_eyebrow != blank %}
+            <p class="atelier-lookbook__eyebrow">{{ section.settings.women_eyebrow | escape }}</p>
+          {% endif %}
+          <h2 class="atelier-lookbook__title">{{ section.settings.women_title | escape }}</h2>
+          {% if section.settings.women_subtitle != blank %}
+            <p class="atelier-lookbook__subtitle">{{ section.settings.women_subtitle | escape }}</p>
+          {% endif %}
+          {% if section.settings.women_cta != blank %}
+            <a class="atelier-lookbook__cta" href="{{ section.settings.women_link | default: '#women-section' | escape }}">
+              {{ section.settings.women_cta | escape }}
+            </a>
+          {% endif %}
+        </div>
+      </article>
+
+      <article class="atelier-lookbook__card atelier-lookbook__card--secondary">
+        <div class="atelier-lookbook__media">
+          {% if section.settings.men_image != blank %}
+            {{
+              section.settings.men_image
+              | image_url: width: 1000
+              | image_tag:
+                widths: '400, 700, 1000',
+                sizes: '(min-width: 900px) 38vw, 100vw',
+                loading: 'lazy',
+                alt: section.settings.men_title
+            }}
+          {% elsif section.settings.men_image_url != blank %}
+            <img
+              src="{{ section.settings.men_image_url | escape }}"
+              alt="{{ section.settings.men_title | escape }}"
+              width="900"
+              height="1100"
+              loading="lazy"
+            >
+          {% endif %}
+          <div class="atelier-lookbook__scrim" aria-hidden="true"></div>
+        </div>
+        <div class="atelier-lookbook__overlay">
+          {% if section.settings.men_eyebrow != blank %}
+            <p class="atelier-lookbook__eyebrow">{{ section.settings.men_eyebrow | escape }}</p>
+          {% endif %}
+          <h2 class="atelier-lookbook__title">{{ section.settings.men_title | escape }}</h2>
+          {% if section.settings.men_subtitle != blank %}
+            <p class="atelier-lookbook__subtitle">{{ section.settings.men_subtitle | escape }}</p>
+          {% endif %}
+          {% if section.settings.men_cta != blank %}
+            <a class="atelier-lookbook__cta" href="{{ section.settings.men_link | default: '#men-section' | escape }}">
+              {{ section.settings.men_cta | escape }}
+            </a>
+          {% endif %}
+        </div>
+      </article>
+    </div>
+
+    {% if section.blocks.size > 0 %}
+      <div class="atelier-pillars">
+        {% for block in section.blocks %}
+          <div class="atelier-pillar" {{ block.shopify_attributes }}>
+            <h3 class="atelier-pillar__title">{{ block.settings.title | escape }}</h3>
+            <p class="atelier-pillar__text">{{ block.settings.text | escape }}</p>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+{% stylesheet %}
+  .atelier-lookbook {
+    background-color: var(--theme-bg);
+    color: var(--theme-text);
+    padding-block: var(--theme-space-section);
+    padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+    transition:
+      background-color var(--theme-transition),
+      color var(--theme-transition);
+  }
+
+  .atelier-lookbook__inner {
+    max-width: 1440px;
+    margin-inline: auto;
+  }
+
+  .atelier-lookbook__grid {
+    display: grid;
+    grid-template-columns: 1.45fr 1fr;
+    gap: 1.25rem;
+  }
+
+  .atelier-lookbook__card {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--theme-radius);
+    border: var(--theme-border-width) solid var(--theme-border);
+    box-shadow: var(--theme-shadow);
+    min-height: 480px;
+    display: flex;
+    align-items: flex-end;
+    color: var(--theme-text);
+    transition:
+      border-radius var(--theme-transition),
+      box-shadow var(--theme-transition);
+  }
+
+  .atelier-lookbook__media {
+    position: absolute;
+    inset: 0;
+  }
+
+  .atelier-lookbook__media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .atelier-lookbook__card:hover .atelier-lookbook__media img {
+    transform: scale(1.04);
+  }
+
+  .atelier-lookbook__scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(12, 12, 11, 0.78) 0%, rgba(12, 12, 11, 0.25) 55%, transparent 100%);
+  }
+
+  .atelier-lookbook__overlay {
+    position: relative;
+    z-index: 1;
+    margin: clamp(1rem, 2.5vw, 1.75rem);
+    padding: clamp(1.25rem, 2.5vw, 2rem);
+    max-width: 44ch;
+    background-color: var(--theme-surface);
+    color: var(--theme-text);
+    border: var(--theme-border-width) solid var(--theme-border);
+    border-radius: var(--theme-radius);
+    backdrop-filter: var(--theme-backdrop);
+    -webkit-backdrop-filter: var(--theme-backdrop);
+  }
+
+  .atelier-lookbook__eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--theme-accent);
+    margin-block: 0 0.5rem;
+  }
+
+  .atelier-lookbook__title {
+    font-family: var(--theme-font-display);
+    font-size: clamp(1.45rem, 2.4vw, 2.1rem);
+    font-weight: 500;
+    line-height: 1.1;
+    margin-block: 0 0.65rem;
+    color: var(--theme-text);
+  }
+
+  .atelier-lookbook__subtitle {
+    font-size: 0.92rem;
+    line-height: 1.55;
+    color: var(--theme-text-muted);
+    margin-block: 0 1.25rem;
+  }
+
+  .atelier-lookbook__cta {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.7rem 1.35rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    background-color: var(--theme-primary);
+    color: var(--theme-primary-text);
+    text-decoration: none;
+    border-radius: var(--theme-radius);
+    transition: opacity var(--theme-transition), border-radius var(--theme-transition);
+  }
+
+  .atelier-lookbook__cta:hover {
+    opacity: 0.88;
+  }
+
+  .atelier-pillars {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.25rem;
+    margin-block-start: clamp(2.5rem, 5vw, 4rem);
+    padding-block-start: clamp(2rem, 4vw, 3rem);
+    border-block-start: var(--theme-border-width) solid var(--theme-border);
+  }
+
+  .atelier-pillar {
+    padding: 1.25rem;
+    background-color: var(--theme-surface);
+    border: var(--theme-border-width) solid var(--theme-border);
+    border-radius: var(--theme-radius);
+    box-shadow: var(--theme-shadow);
+    backdrop-filter: var(--theme-backdrop);
+    -webkit-backdrop-filter: var(--theme-backdrop);
+  }
+
+  .atelier-pillar__title {
+    font-family: var(--theme-font-display);
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    margin-block: 0 0.45rem;
+    color: var(--theme-text);
+  }
+
+  .atelier-pillar__text {
+    font-size: 0.88rem;
+    line-height: 1.55;
+    color: var(--theme-text-muted);
+    margin: 0;
+  }
+
+  @media (max-width: 900px) {
+    .atelier-lookbook__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .atelier-lookbook__card {
+      min-height: 380px;
+    }
+
+    .atelier-pillars {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 540px) {
+    .atelier-pillars {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .atelier-lookbook__media img,
+    .atelier-lookbook__cta {
+      transition: none;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:atelier.lookbook_name",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "women_eyebrow",
+      "label": "t:atelier.women_eyebrow",
+      "default": "01 / Main Lookbook"
+    },
+    {
+      "type": "text",
+      "id": "women_title",
+      "label": "t:atelier.women_title",
+      "default": "Women's Evening & Silk Atelier"
+    },
+    {
+      "type": "textarea",
+      "id": "women_subtitle",
+      "label": "t:atelier.women_subtitle",
+      "default": "Fluid bias-cut silhouettes and hand-finished tailoring crafted for effortless presence."
+    },
+    {
+      "type": "text",
+      "id": "women_cta",
+      "label": "t:atelier.women_cta",
+      "default": "Shop Women's Edit"
+    },
+    {
+      "type": "url",
+      "id": "women_link",
+      "label": "t:atelier.women_link"
+    },
+    {
+      "type": "image_picker",
+      "id": "women_image",
+      "label": "t:atelier.women_image"
+    },
+    {
+      "type": "url",
+      "id": "women_image_url",
+      "label": "t:atelier.women_image_url"
+    },
+    {
+      "type": "text",
+      "id": "men_eyebrow",
+      "label": "t:atelier.men_eyebrow",
+      "default": "02 / Secondary Lookbook"
+    },
+    {
+      "type": "text",
+      "id": "men_title",
+      "label": "t:atelier.men_title",
+      "default": "Men's Architectural Tailoring"
+    },
+    {
+      "type": "textarea",
+      "id": "men_subtitle",
+      "label": "t:atelier.men_subtitle",
+      "default": "Structured wool coats, fine-gauge merino knitwear, and sharp modern essentials."
+    },
+    {
+      "type": "text",
+      "id": "men_cta",
+      "label": "t:atelier.men_cta",
+      "default": "Shop Men's Edit"
+    },
+    {
+      "type": "url",
+      "id": "men_link",
+      "label": "t:atelier.men_link"
+    },
+    {
+      "type": "image_picker",
+      "id": "men_image",
+      "label": "t:atelier.men_image"
+    },
+    {
+      "type": "url",
+      "id": "men_image_url",
+      "label": "t:atelier.men_image_url"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "t:atelier.background_color"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "pillar",
+      "name": "t:atelier.pillar_name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "t:atelier.pillar_title"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "t:atelier.pillar_text"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [
+    {
+      "name": "t:atelier.lookbook_name"
+    }
+  ]
+}
+{% endschema %}

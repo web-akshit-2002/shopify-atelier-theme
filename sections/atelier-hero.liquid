@@ -1,0 +1,413 @@
+{% comment %}
+  Section contract: Atelier Luxury Hero.
+  Full-bleed editorial campaign hero highlighting Women as the primary
+  department with a secondary jump-to-Men action. Supports Shopify image_picker
+  media with curated fallback imagery.
+  @example
+  Configure in templates/index.json as the opening campaign section.
+{% endcomment %}
+
+{% liquid
+  assign fetch_priority = 'auto'
+  if section.index == 1
+    assign fetch_priority = 'high'
+  endif
+
+  assign has_bg = false
+  if section.settings.background_color != blank and section.settings.background_color.alpha != 0
+    assign has_bg = true
+    render 'contrast-override', background_color: section.settings.background_color, section_id: section.id
+  endif
+
+  assign primary_href = section.settings.primary_cta_link | default: '#women-section'
+  assign secondary_href = section.settings.secondary_cta_link | default: '#men-section'
+%}
+
+<section
+  class="atelier-hero{% if has_bg %} color-custom-{{ section.id }}{% endif %}"
+  aria-label="{{ section.settings.heading | escape }}"
+>
+  <div class="atelier-hero__inner">
+    <div class="atelier-hero__content">
+      {% if section.settings.season_tag != blank %}
+        <p class="atelier-hero__season">
+          <span class="atelier-hero__dot" aria-hidden="true"></span>
+          {{ section.settings.season_tag | escape }}
+        </p>
+      {% endif %}
+
+      {% if section.settings.eyebrow != blank %}
+        <p class="atelier-hero__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {% endif %}
+
+      {% if section.settings.heading != blank %}
+        <h1 class="atelier-hero__heading">{{ section.settings.heading | escape }}</h1>
+      {% endif %}
+
+      {% if section.settings.subheading != blank %}
+        <p class="atelier-hero__subheading">{{ section.settings.subheading | escape }}</p>
+      {% endif %}
+
+      <div class="atelier-hero__actions">
+        {% if section.settings.primary_cta_label != blank %}
+          <a class="atelier-hero__btn atelier-hero__btn--primary" href="{{ primary_href | escape }}">
+            {{ section.settings.primary_cta_label | escape }}
+          </a>
+        {% endif %}
+
+        {% if section.settings.secondary_cta_label != blank %}
+          <a class="atelier-hero__btn atelier-hero__btn--secondary" href="{{ secondary_href | escape }}">
+            {{ section.settings.secondary_cta_label | escape }}
+          </a>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="atelier-hero__media-grid">
+      <div class="atelier-hero__media-primary">
+        {% if section.settings.hero_image != blank %}
+          {{
+            section.settings.hero_image
+            | image_url: width: 1800
+            | image_tag:
+              widths: '600, 900, 1200, 1600, 1800',
+              sizes: '(min-width: 990px) 42vw, 100vw',
+              alt: section.settings.hero_image_alt | default: section.settings.heading,
+              fetchpriority: fetch_priority,
+              loading: 'eager'
+          }}
+        {% elsif section.settings.hero_image_url != blank %}
+          <img
+            src="{{ section.settings.hero_image_url | escape }}"
+            alt="{{ section.settings.hero_image_alt | default: section.settings.heading | escape }}"
+            width="1200"
+            height="1500"
+            loading="eager"
+            fetchpriority="{{ fetch_priority }}"
+          >
+        {% endif %}
+        <span class="atelier-hero__media-caption">01 · Women</span>
+      </div>
+
+      {% if section.settings.secondary_image != blank or section.settings.secondary_image_url != blank %}
+        <div class="atelier-hero__media-secondary">
+          {% if section.settings.secondary_image != blank %}
+            {{
+              section.settings.secondary_image
+              | image_url: width: 1200
+              | image_tag:
+                widths: '400, 800, 1200',
+                sizes: '(min-width: 990px) 20vw, 50vw',
+                alt: section.settings.secondary_cta_label | default: 'Men collection',
+                loading: 'eager'
+            }}
+          {% else %}
+            <img
+              src="{{ section.settings.secondary_image_url | escape }}"
+              alt="{{ section.settings.secondary_cta_label | default: 'Men collection' | escape }}"
+              width="800"
+              height="1000"
+              loading="eager"
+            >
+          {% endif %}
+          <span class="atelier-hero__media-caption">02 · Men</span>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .atelier-hero {
+    background-color: var(--theme-surface);
+    background-image: var(--theme-bg-image);
+    color: var(--theme-text);
+    padding-block: var(--theme-space-section);
+    padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+    border-block-end: var(--theme-border-width) solid var(--theme-border);
+    backdrop-filter: var(--theme-backdrop);
+    -webkit-backdrop-filter: var(--theme-backdrop);
+    overflow: hidden;
+    transition:
+      background-color var(--theme-transition),
+      color var(--theme-transition),
+      border-color var(--theme-transition);
+  }
+
+  .atelier-hero__inner {
+    max-width: 1440px;
+    margin-inline: auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
+    gap: clamp(2rem, 4vw, 4.5rem);
+    align-items: center;
+  }
+
+  .atelier-hero__season {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--theme-accent);
+    margin-block: 0 1.25rem;
+  }
+
+  .atelier-hero__dot {
+    width: 6px;
+    height: 6px;
+    border-radius: var(--theme-radius-pill);
+    background-color: currentColor;
+  }
+
+  .atelier-hero__eyebrow {
+    font-size: 0.8rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--theme-text-muted);
+    margin-block: 0 0.75rem;
+  }
+
+  .atelier-hero__heading {
+    font-family: var(--theme-font-display);
+    font-size: clamp(2.5rem, 5.2vw, 4.75rem);
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    font-weight: 500;
+    margin-block: 0 1.25rem;
+    color: var(--theme-text);
+    text-wrap: balance;
+  }
+
+  .atelier-hero__subheading {
+    font-family: var(--theme-font-body);
+    font-size: clamp(0.95rem, 1.1vw, 1.08rem);
+    line-height: 1.6;
+    max-width: 44ch;
+    color: var(--theme-text-muted);
+    margin-block: 0 2rem;
+  }
+
+  .atelier-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+    align-items: center;
+  }
+
+  .atelier-hero__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding-inline: 1.75rem;
+    padding-block: 0.85rem;
+    font-family: var(--theme-font-body);
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: var(--theme-radius);
+    box-shadow: var(--theme-shadow);
+    transition:
+      transform var(--theme-transition),
+      background-color var(--theme-transition),
+      color var(--theme-transition),
+      border-color var(--theme-transition),
+      border-radius var(--theme-transition),
+      box-shadow var(--theme-transition);
+  }
+
+  .atelier-hero__btn--primary {
+    background-color: var(--theme-primary);
+    color: var(--theme-primary-text);
+    border: var(--theme-border-width) solid var(--theme-primary);
+  }
+
+  .atelier-hero__btn--primary:hover {
+    box-shadow: var(--theme-shadow-hover);
+    transform: translateY(-2px);
+  }
+
+  .atelier-hero__btn--secondary {
+    background-color: var(--theme-secondary);
+    color: var(--theme-secondary-text);
+    border: var(--theme-border-width) solid var(--theme-border);
+  }
+
+  .atelier-hero__btn--secondary:hover {
+    border-color: var(--theme-accent);
+    box-shadow: var(--theme-shadow-hover);
+    transform: translateY(-2px);
+  }
+
+  .atelier-hero__media-grid {
+    display: grid;
+    grid-template-columns: 1.35fr 0.85fr;
+    gap: 1rem;
+    align-items: end;
+  }
+
+  .atelier-hero__media-primary,
+  .atelier-hero__media-secondary {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--theme-radius);
+    border: var(--theme-border-width) solid var(--theme-border);
+    box-shadow: var(--theme-shadow);
+    background-color: var(--theme-surface-alt);
+    transition: border-radius var(--theme-transition), box-shadow var(--theme-transition);
+  }
+
+  .atelier-hero__media-primary {
+    aspect-ratio: 4 / 5;
+  }
+
+  .atelier-hero__media-secondary {
+    aspect-ratio: 3 / 4;
+  }
+
+  .atelier-hero__media-primary img,
+  .atelier-hero__media-secondary img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .atelier-hero__media-primary:hover img,
+  .atelier-hero__media-secondary:hover img {
+    transform: scale(1.03);
+  }
+
+  .atelier-hero__media-caption {
+    position: absolute;
+    inset-block-end: 0.85rem;
+    inset-inline-start: 0.85rem;
+    padding: 0.35rem 0.65rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    background-color: var(--theme-surface);
+    color: var(--theme-text);
+    border: var(--theme-border-width) solid var(--theme-border);
+    backdrop-filter: var(--theme-backdrop);
+    -webkit-backdrop-filter: var(--theme-backdrop);
+    border-radius: var(--theme-radius);
+  }
+
+  @media (max-width: 900px) {
+    .atelier-hero__inner {
+      grid-template-columns: 1fr;
+    }
+
+    .atelier-hero__media-grid {
+      grid-template-columns: 1.25fr 0.75fr;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .atelier-hero__btn,
+    .atelier-hero__media-primary img,
+    .atelier-hero__media-secondary img {
+      transition: none;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:atelier.hero_name",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "season_tag",
+      "label": "t:atelier.season_tag",
+      "default": "New Season · Autumn / Winter"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:atelier.eyebrow",
+      "default": "01 / Flagship Women's Edit"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:atelier.heading",
+      "default": "Quiet luxury, tailored for her."
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "t:atelier.subheading",
+      "default": "Fluid silhouettes, natural silk and structured wool crafted for modern wardrobes — led by our flagship Women's collection, alongside architectural Menswear."
+    },
+    {
+      "type": "text",
+      "id": "primary_cta_label",
+      "label": "t:atelier.primary_cta_label",
+      "default": "Shop Women"
+    },
+    {
+      "type": "url",
+      "id": "primary_cta_link",
+      "label": "t:atelier.primary_cta_link"
+    },
+    {
+      "type": "text",
+      "id": "secondary_cta_label",
+      "label": "t:atelier.secondary_cta_label",
+      "default": "Explore Men"
+    },
+    {
+      "type": "url",
+      "id": "secondary_cta_link",
+      "label": "t:atelier.secondary_cta_link"
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_image",
+      "label": "t:atelier.hero_image"
+    },
+    {
+      "type": "url",
+      "id": "hero_image_url",
+      "label": "t:atelier.hero_image_url"
+    },
+    {
+      "type": "text",
+      "id": "hero_image_alt",
+      "label": "t:atelier.hero_image_alt",
+      "default": "Editorial portrait of a woman in tailored neutral outerwear"
+    },
+    {
+      "type": "image_picker",
+      "id": "secondary_image",
+      "label": "t:atelier.secondary_image"
+    },
+    {
+      "type": "url",
+      "id": "secondary_image_url",
+      "label": "t:atelier.secondary_image_url"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "t:atelier.background_color",
+      "default": "#121210"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:atelier.hero_name"
+    }
+  ]
+}
+{% endschema %}

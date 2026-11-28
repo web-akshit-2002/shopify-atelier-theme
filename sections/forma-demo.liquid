@@ -1,0 +1,92 @@
+<section class="forma-demo" aria-label="{{ section.settings.title | escape }}">
+  <div class="forma-demo__hero">
+    <div class="forma-demo__intro">
+      <p class="forma-demo__brand">{{ section.settings.brand | escape }}</p>
+      <h1>{{ section.settings.title | escape }}</h1>
+      <p>{{ section.settings.intro | escape }}</p>
+      <a class="forma-demo__button" href="#forma-catalog-{{ section.id }}">Explore the collection</a>
+    </div>
+    <img src="{{ section.settings.hero_url | escape }}" alt="{{ section.settings.hero_alt | escape }}" width="1600" height="1000" fetchpriority="high">
+  </div>
+  <nav class="forma-demo__nav" aria-label="Collection categories">
+    <a href="#forma-furniture-{{ section.id }}">Furniture</a>
+    <a href="#forma-lighting-{{ section.id }}">Lighting</a>
+    <a href="#forma-objects-{{ section.id }}">Objects</a>
+  </nav>
+  <div id="forma-catalog-{{ section.id }}" class="forma-demo__catalog">
+    <h2>{{ section.settings.catalog_title | escape }}</h2>
+    <p>Demo catalog preview. Draft products can be opened individually in Shopify Admin.</p>
+    {% assign categories = 'Furniture,Lighting,Objects' | split: ',' %}
+    {% for category in categories %}
+      <h3 id="forma-{{ category | handleize }}-{{ section.id }}">{{ category }}</h3>
+      <div class="forma-demo__grid">
+        {% for block in section.blocks %}
+          {% if block.settings.category == category %}
+            <article {{ block.shopify_attributes }}>
+              <img src="{{ block.settings.photo | escape }}" alt="{{ block.settings.title | escape }}" width="850" height="720" loading="lazy">
+              <details>
+                <summary><strong>{{ block.settings.title | escape }}</strong> <span>{{ block.settings.price | escape }}</span></summary>
+                <p>{{ block.settings.description | escape }}</p>
+                <p>{{ block.settings.spec | escape }}</p>
+                <p>{{ block.settings.sku | escape }}</p>
+              </details>
+            </article>
+          {% endif %}
+        {% endfor %}
+      </div>
+    {% endfor %}
+  </div>
+</section>
+<style>
+  .forma-demo { max-width: 1360px; margin: 0 auto; padding: 1.25rem clamp(1rem, 4vw, 3rem) 4rem; color: #20271f; }
+  .forma-demo__hero { display: grid; grid-template-columns: .9fr 1.25fr; background: #ece9de; border-radius: 5px; overflow: hidden; }
+  .forma-demo__intro { padding: clamp(1.5rem, 5vw, 5rem); align-self: center; }
+  .forma-demo__brand { font-weight: 800; font-size: 1.4rem; margin: 0 0 1rem; }
+  .forma-demo__intro h1 { color: inherit; font-size: clamp(2.5rem, 5.3vw, 5rem); line-height: 1.03; letter-spacing: -.06em; margin: 0 0 1rem; }
+  .forma-demo__intro p { max-width: 33ch; }
+  .forma-demo__hero img { width: 100%; height: 100%; min-height: 360px; object-fit: cover; }
+  .forma-demo__button { display: inline-block; background: #354432; color: #fff; padding: .8rem 1rem; border-radius: 3px; font-weight: 700; }
+  .forma-demo__nav { display: flex; gap: 1rem; flex-wrap: wrap; margin: 1.5rem 0 2.5rem; }
+  .forma-demo__nav a { color: #354432; border: 1px solid #c7c9bc; padding: .5rem .9rem; border-radius: 3px; }
+  .forma-demo__catalog h3 { margin-block: 2rem 1rem; }
+  .forma-demo__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+  .forma-demo__grid article { border: 1px solid #dedfd5; border-radius: 4px; overflow: hidden; }
+  .forma-demo__grid img { display: block; width: 100%; height: auto; aspect-ratio: 1.18; object-fit: cover; background: #ece9de; }
+  .forma-demo__grid details { padding: .8rem; }
+  .forma-demo__grid summary { cursor: pointer; }
+  .forma-demo__grid summary span { white-space: nowrap; margin-inline-start: .5rem; }
+  .forma-demo__grid p { margin: .75rem 0 0; }
+  @media (max-width: 650px) {
+    .forma-demo__hero { grid-template-columns: 1fr; }
+    .forma-demo__hero img { min-height: 0; aspect-ratio: 1.4; }
+    .forma-demo__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+</style>
+{% schema %}
+{
+  "name": "Forma demo catalog",
+  "settings": [
+    {"type":"text","id":"brand","label":"Brand"},
+    {"type":"text","id":"title","label":"Headline"},
+    {"type":"textarea","id":"intro","label":"Introduction"},
+    {"type":"url","id":"hero_url","label":"Hero photo URL"},
+    {"type":"text","id":"hero_alt","label":"Hero photo description"},
+    {"type":"text","id":"catalog_title","label":"Catalog heading"}
+  ],
+  "blocks": [{
+    "type":"item",
+    "name":"Demo product card",
+    "settings":[
+      {"type":"text","id":"title","label":"Product name"},
+      {"type":"select","id":"category","label":"Category","options":[{"value":"Furniture","label":"Furniture"},{"value":"Lighting","label":"Lighting"},{"value":"Objects","label":"Objects"}],"default":"Objects"},
+      {"type":"url","id":"photo","label":"Photo URL"},
+      {"type":"text","id":"price","label":"Displayed price"},
+      {"type":"textarea","id":"description","label":"Description"},
+      {"type":"text","id":"spec","label":"Specifications"},
+      {"type":"text","id":"sku","label":"SKU"}
+    ]
+  }],
+  "max_blocks": 12,
+  "presets":[{"name":"Forma demo catalog"}]
+}
+{% endschema %}
