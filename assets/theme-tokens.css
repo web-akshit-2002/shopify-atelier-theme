@@ -108,6 +108,12 @@ html[data-theme='neo-brutalist'] {
   --theme-space-card: clamp(1rem, 2vw, 1.5rem);
 }
 
+html[data-theme] {
+  --color-background: var(--theme-bg);
+  --color-foreground: var(--theme-text);
+  --color-border: var(--theme-border);
+}
+
 body {
   background-color: var(--theme-bg);
   background-image: var(--theme-bg-image);
@@ -117,6 +123,13 @@ body {
   transition:
     background-color var(--theme-transition),
     color var(--theme-transition);
+}
+
+html[data-theme] h1,
+html[data-theme] h2,
+html[data-theme] h3,
+html[data-theme] h4 {
+  color: var(--theme-text);
 }
 
 @media (prefers-reduced-motion: reduce) {
