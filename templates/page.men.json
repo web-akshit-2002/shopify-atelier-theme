@@ -96,8 +96,61 @@
         "heading": "New Arrivals",
         "layout_style": "grid",
         "max_products": 4,
-        "cta_label": "Shop New Arrivals"
-      }
+        "cta_label": "Shop New Arrivals",
+        "cta_link": "/collections/men"
+      },
+      "blocks": {
+        "na_1": {
+          "type": "item",
+          "settings": {
+            "title": "Julian Single-Breasted Overcoat",
+            "category": "Outerwear",
+            "badge": "New",
+            "price": "₹19,500",
+            "image_url": "https://images.unsplash.com/photo-1593030761757-71fae45fa0e7?fit=crop&w=900&q=85&fm=jpg",
+            "url": "/collections/men"
+          }
+        },
+        "na_2": {
+          "type": "item",
+          "settings": {
+            "title": "Marcus Unstructured Wool Blazer",
+            "category": "Tailoring",
+            "badge": "Signature",
+            "price": "₹14,900",
+            "image_url": "https://images.unsplash.com/photo-1507679799987-c73779587ccf?fit=crop&w=900&q=85&fm=jpg",
+            "url": "/collections/men"
+          }
+        },
+        "na_3": {
+          "type": "item",
+          "settings": {
+            "title": "Henrik Fine-Gauge Merino Crewneck",
+            "category": "Knitwear",
+            "badge": "",
+            "price": "₹6,490",
+            "image_url": "https://images.unsplash.com/photo-1617137968427-85924c800a22?fit=crop&w=900&q=85&fm=jpg",
+            "url": "/collections/men"
+          }
+        },
+        "na_4": {
+          "type": "item",
+          "settings": {
+            "title": "Oliver Crisp Poplin Dress Shirt",
+            "category": "Shirts",
+            "badge": "Bestseller",
+            "price": "₹5,290",
+            "image_url": "https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?fit=crop&w=900&q=85&fm=jpg",
+            "url": "/collections/men"
+          }
+        }
+      },
+      "block_order": [
+        "na_1",
+        "na_2",
+        "na_3",
+        "na_4"
+      ]
     },
     "men_curated_houses": {
       "type": "men-curated-houses",
@@ -207,8 +260,62 @@
         "heading": "Trending Now",
         "layout_style": "carousel",
         "max_products": 8,
-        "cta_label": "Explore Trending"
-      }
+        "cta_label": "Explore Trending",
+        "cta_link": "/collections/men"
+      },
+      "blocks": {
+        "tr_1": {
+          "type": "item",
+          "settings": {
+            "title": "Soren Pleated Flannel Trouser",
+            "category": "Trousers",
+            "badge": "Trending",
+            "price": "₹8,490",
+            "image_url": "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?fit=crop&w=900&q=85&fm=jpg",
+            "url": "/collections/men"
+          }
+        },
+        "tr_2": {
+          "type": "item",
+          "settings": {
+            "title": "Luca Cashmere Turtleneck",
+            "category": "Knitwear",
+            "badge": "Limited",
+            "price": "₹9,890",
+            "compare_price": "₹11,500",
+            "image_url": "https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?fit=crop&w=900&q=85&fm=jpg",
+            "url": "/collections/men"
+          }
+        },
+        "tr_3": {
+          "type": "item",
+          "settings": {
+            "title": "Theo Technical Field Jacket",
+            "category": "Outerwear",
+            "badge": "",
+            "price": "₹13,900",
+            "image_url": "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?fit=crop&w=900&q=85&fm=jpg",
+            "url": "/collections/men"
+          }
+        },
+        "tr_4": {
+          "type": "item",
+          "settings": {
+            "title": "Milan Heavyweight Supima Tee",
+            "category": "T-Shirts",
+            "badge": "Essential",
+            "price": "₹2,990",
+            "image_url": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?fit=crop&w=900&q=85&fm=jpg",
+            "url": "/collections/men"
+          }
+        }
+      },
+      "block_order": [
+        "tr_1",
+        "tr_2",
+        "tr_3",
+        "tr_4"
+      ]
     },
     "men_essentials": {
       "type": "men-product-rail",
@@ -217,8 +324,61 @@
         "heading": "Everyday Essentials",
         "layout_style": "grid",
         "max_products": 4,
-        "cta_label": "Shop Essentials"
-      }
+        "cta_label": "Shop Essentials",
+        "cta_link": "/collections/men"
+      },
+      "blocks": {
+        "es_1": {
+          "type": "item",
+          "settings": {
+            "title": "Oliver Crisp Poplin Dress Shirt",
+            "category": "Shirts",
+            "badge": "",
+            "price": "₹5,290",
+            "image_url": "https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?fit=crop&w=900&q=85&fm=jpg",
+            "url": "/collections/men"
+          }
+        },
+        "es_2": {
+          "type": "item",
+          "settings": {
+            "title": "Milan Heavyweight Supima Tee",
+            "category": "T-Shirts",
+            "badge": "",
+            "price": "₹2,990",
+            "image_url": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?fit=crop&w=900&q=85&fm=jpg",
+            "url": "/collections/men"
+          }
+        },
+        "es_3": {
+          "type": "item",
+          "settings": {
+            "title": "Soren Pleated Flannel Trouser",
+            "category": "Trousers",
+            "badge": "",
+            "price": "₹8,490",
+            "image_url": "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?fit=crop&w=900&q=85&fm=jpg",
+            "url": "/collections/men"
+          }
+        },
+        "es_4": {
+          "type": "item",
+          "settings": {
+            "title": "Henrik Fine-Gauge Merino Crewneck",
+            "category": "Knitwear",
+            "badge": "",
+            "price": "₹6,490",
+            "image_url": "https://images.unsplash.com/photo-1617137968427-85924c800a22?fit=crop&w=900&q=85&fm=jpg",
+            "url": "/collections/men"
+          }
+        }
+      },
+      "block_order": [
+        "es_1",
+        "es_2",
+        "es_3",
+        "es_4"
+      ]
     },
     "men_pillars": {
       "type": "men-brand-pillars",

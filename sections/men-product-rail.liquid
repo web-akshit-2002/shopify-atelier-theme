@@ -1,13 +1,18 @@
 {% comment %}
   Section contract: Men's Product Showcase.
-  Renders products from a merchant-selected Shopify collection while strictly
-  enforcing Men's gender isolation (custom.storefront_gender == 'men').
+  Renders live Shopify collection products (enforcing custom.storefront_gender == 'men')
+  when a collection is linked, or curated editorial Men's item blocks as fallback
+  until live Men's collections are connected in Shopify Admin.
 {% endcomment %}
 
 {% liquid
   assign selected_collection = section.settings.collection
   assign max_items = section.settings.max_products | default: 4
   assign rendered_count = 0
+  assign has_live_collection = false
+  if selected_collection != blank and selected_collection.products_count > 0
+    assign has_live_collection = true
+  endif
 %}
 
 <section class="men-rail" aria-labelledby="men-rail-heading-{{ section.id }}">
@@ -25,10 +30,14 @@
         <a class="men-section-header__link" href="{{ selected_collection.url }}">
           {{ section.settings.cta_label | default: 'View All' | escape }}
         </a>
+      {% elsif section.settings.cta_link != blank %}
+        <a class="men-section-header__link" href="{{ section.settings.cta_link | escape }}">
+          {{ section.settings.cta_label | default: 'View All' | escape }}
+        </a>
       {% endif %}
     </header>
 
-    {% if selected_collection != blank and selected_collection.products_count > 0 %}
+    {% if has_live_collection %}
       <div class="men-rail__track men-rail__track--{{ section.settings.layout_style }}">
         {% for product in selected_collection.products %}
           {% assign prod_gender = product.metafields.custom.storefront_gender.value | downcase | strip %}
@@ -90,6 +99,53 @@
       {% if rendered_count == 0 %}
         <p class="men-rail__empty">{{ 'storefront.men_empty_collection' | t }}</p>
       {% endif %}
+    {% elsif section.blocks.size > 0 %}
+      <div class="men-rail__track men-rail__track--{{ section.settings.layout_style }}">
+        {% for block in section.blocks limit: max_items %}
+          <article class="men-card" {{ block.shopify_attributes }}>
+            <a class="men-card__link" href="{{ block.settings.url | default: '/collections/men' | escape }}">
+              <div class="men-card__media">
+                {% if block.settings.image != blank %}
+                  {{
+                    block.settings.image
+                    | image_url: width: 900
+                    | image_tag:
+                      class: 'men-card__img men-card__img--primary',
+                      widths: '360, 540, 720, 900',
+                      sizes: '(min-width: 1024px) 24vw, 46vw',
+                      loading: 'lazy',
+                      alt: block.settings.title
+                  }}
+                {% elsif block.settings.image_url != blank %}
+                  <img
+                    class="men-card__img men-card__img--primary"
+                    src="{{ block.settings.image_url | escape }}"
+                    alt="{{ block.settings.title | escape }}"
+                    width="720"
+                    height="960"
+                    loading="lazy"
+                  >
+                {% endif %}
+                {% if block.settings.badge != blank %}
+                  <span class="men-card__badge">{{ block.settings.badge | escape }}</span>
+                {% endif %}
+              </div>
+              <div class="men-card__info">
+                {% if block.settings.category != blank %}
+                  <p class="men-card__type">{{ block.settings.category | escape }}</p>
+                {% endif %}
+                <h3 class="men-card__title">{{ block.settings.title | escape }}</h3>
+                <div class="men-card__price">
+                  <span>{{ block.settings.price | escape }}</span>
+                  {% if block.settings.compare_price != blank %}
+                    <s>{{ block.settings.compare_price | escape }}</s>
+                  {% endif %}
+                </div>
+              </div>
+            </a>
+          </article>
+        {% endfor %}
+      </div>
     {% else %}
       <p class="men-rail__empty">{{ 'storefront.men_empty_collection' | t }}</p>
     {% endif %}
@@ -158,6 +214,10 @@
 
   .men-card:hover .men-card__img--hover {
     opacity: 1;
+  }
+
+  .men-card:hover .men-card__img--primary {
+    transform: scale(1.03);
   }
 
   .men-card__badge {
@@ -272,8 +332,62 @@
       "id": "cta_label",
       "label": "t:atelier.primary_cta_label",
       "default": "View All"
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "t:atelier.primary_cta_link"
     }
   ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "t:atelier.block_item_name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "t:atelier.item_title"
+        },
+        {
+          "type": "text",
+          "id": "category",
+          "label": "t:atelier.item_category"
+        },
+        {
+          "type": "text",
+          "id": "badge",
+          "label": "t:atelier.item_badge"
+        },
+        {
+          "type": "text",
+          "id": "price",
+          "label": "t:atelier.item_price"
+        },
+        {
+          "type": "text",
+          "id": "compare_price",
+          "label": "t:atelier.item_compare_price"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:atelier.item_image"
+        },
+        {
+          "type": "url",
+          "id": "image_url",
+          "label": "t:atelier.item_image_url"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "t:atelier.item_url"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 12,
   "presets": [
     {
       "name": "t:men_storefront.product_rail_name"
